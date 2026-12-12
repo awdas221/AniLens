@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AniLens 3.0 — Real-Time 4K AI Anime Upscaler on WebGPU</title>
+  <meta name="description" content="Turn blurry 360p–720p anime streams into sharp 4K video in real time on your local GPU. SPAN 2x ONNX AI, AMD FSR 1.0, Anime4K, GAN 4x, and RIFE 60 FPS — 100% local & free." />
+  <meta name="theme-color" content="#08090f" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AniLens 3.0 — Real-Time 4K AI Anime Upscaler on WebGPU" />
+  <meta property="og:description" content="SPAN 2x AI, AMD FSR 1.0, 12 Anime4K & GAN modes, and RIFE v4 60 FPS — running 100% locally on your GPU with zero cloud uploads." />
+  <meta property="og:image" content="https://awdas221.github.io/AniLens/assets/og-banner.jpg" />
+  <meta property="og:url" content="https://awdas221.github.io/AniLens/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AniLens 3.0 — Real-Time 4K AI Anime Upscaler on WebGPU" />
+  <meta name="twitter:description" content="Real-time 4K AI anime upscaling in Chrome, Edge, Brave & Yandex. 100% local WebGPU." />
+  <meta name="twitter:image" content="https://awdas221.github.io/AniLens/assets/og-banner.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <header class="nav-wrap">
+    <nav class="container nav" aria-label="Primary navigation">
+      <a href="#top" class="brand">
+        <img src="assets/icon.png" alt="AniLens logo" class="brand-icon" width="32" height="32" />
+        <span class="brand-name">AniLens</span>
+        <span class="badge-ver">v3.0</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#compare" data-t="navCompare">Compare</a>
+        <a href="#engines" data-t="navEngines">Engines</a>
+        <a href="#benchmarks" data-t="navBenchmarks">Benchmarks</a>
+        <a href="#versus" data-t="navVersus">vs Competitors</a>
+        <a href="#privacy" data-t="navPrivacy">Privacy</a>
+        <a href="#faq" data-t="navFaq">FAQ</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/cnfadfkodeodadlnjlbhlokandmhfhnm" target="_blank" rel="noopener noreferrer" data-t="ctaInstallShort">Add to Chrome</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="eyebrow">
+        <span class="dot-live" aria-hidden="true"></span>
+        <span data-t="heroEyebrow">WebGPU Native • Zero Cloud • 100% Free &amp; Local</span>
+      </div>
+      <h1 class="hero-title" data-t-html="heroTitle">Real-Time <span class="grad-text">4K AI Upscaling</span> for Anime in Your Browser</h1>
+      <p class="hero-sub" data-t="heroSub">Turn blurry 360p–720p anime streams into sharp 4K video at up to 60 FPS — powered by SPAN 2× ONNX AI, AMD FSR 1.0, Anime4K, GAN 4×, and RIFE v4 running exclusively on your GPU.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/cnfadfkodeodadlnjlbhlokandmhfhnm" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="currentColor"/><path d="M12 8.4h8.6M8.9 13.8L4.6 6.4M15.1 13.8l-4.3 7.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span data-t="ctaInstallHero">Add to Chrome — Free</span>
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#compare" data-t="ctaDemo">Try Live Comparison ↓</a>
+      </div>
+      <div class="trust-strip">
+        <span class="trust-item"><strong class="mono">16+</strong> <span data-t="trustModes">GPU &amp; AI modes</span></span>
+        <span class="trust-sep" aria-hidden="true">•</span>
+        <span class="trust-item"><strong class="mono">&lt; 2 ms</strong> <span data-t="trustShader">spatial shaders</span></span>
+        <span class="trust-sep" aria-hidden="true">•</span>
+        <span class="trust-item"><strong class="mono">0</strong> <span data-t="trustCloud">cloud uploads / trackers</span></span>
+        <span class="trust-sep" aria-hidden="true">•</span>
+        <span class="trust-item" data-t="trustBrowsers">Chrome 116+ • Edge • Brave • Yandex • Opera</span>
+      </div>
+    </section>
+
+    <section id="compare" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-t="compareKicker">REAL ANIME FRAMES — ZERO AI PLACEHOLDER ART</span>
+        <h2 class="section-title" data-t="compareTitle">Drag to See the Real Difference</h2>
+        <p class="section-desc" data-t="compareDesc">Compare native compressed streams against real AniLens 3.0 WebGPU outputs. Switch scenes or enable 2× Detail Zoom to inspect ink lines and compression cleanup pixel-by-pixel.</p>
+      </div>
+
+      <div class="compare-shell">
+        <div class="compare-toolbar">
+          <div class="scene-tabs" role="tablist" aria-label="Anime comparison scenes">
+            <button type="button" class="scene-tab is-active" role="tab" aria-selected="true" data-scene="violet"><span class="scene-name">Violet Evergarden</span><span class="scene-meta">540p → SPAN 2× AI</span></button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="fate"><span class="scene-name">Fate/stay night [UBW]</span><span class="scene-meta">1080p → 4K Anime4K</span></button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="yourname"><span class="scene-name">Your Name (Kimi no Na wa)</span><span class="scene-meta">540p → SPAN 2× AI</span></button>
+            <button type="button" class="scene-tab" role="tab" aria-selected="false" data-scene="higu"><span class="scene-name">Higurashi</span><span class="scene-meta">360p → 4K GAN</span></button>
+          </div>
+          <div class="compare-tools">
+            <button type="button" class="tool-pill" id="zoom-toggle" aria-pressed="false"><span data-t="toolZoom">2× Detail Zoom</span></button>
+            <button type="button" class="tool-pill" id="sweep-toggle" aria-pressed="false"><span data-t="toolSweep">Auto-Sweep</span></button>
+          </div>
+        </div>
+
+        <div class="ba-stage" id="ba-stage" role="slider" tabindex="0" aria-label="Before and After comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <div class="ba-media-wrap" id="ba-media-wrap">
+            <img id="ba-after-img" class="ba-img ba-after" src="assets/violet-span2x-after.webp" alt="Upscaled anime frame with AniLens 3.0" draggable="false" />
+            <div class="ba-before-clip" id="ba-before-clip">
+              <img id="ba-before-img" class="ba-img ba-before" src="assets/violet-span2x-before.webp" alt="Original blurry anime stream frame" draggable="false" />
+            </div>
+          </div>
+          <span class="ba-pill ba-pill-left" id="ba-label-before">ORIGINAL 540p</span>
+          <span class="ba-pill ba-pill-right" id="ba-label-after">ANILENS 3.0 • SPAN 2× AI</span>
+          <div class="ba-divider" id="ba-divider" aria-hidden="true">
+            <div class="ba-handle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+
+        <div class="compare-footer">
+          <p id="scene-caption" class="scene-caption">Violet Evergarden (960×540 source → 1920×1080 real SPAN Modern Anime 2× ONNX WebGPU output).</p>
+          <span class="hint-keys mono" data-t="sliderHint">Drag • Touch • ← / →</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="engines" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-t="enginesKicker">4-TIER WEBGPU ARCHITECTURE</span>
+        <h2 class="section-title" data-t="enginesTitle">One Extension. Every Modern Upscaling Engine.</h2>
+        <p class="section-desc" data-t="enginesDesc">Pick ultra-fast spatial shaders for laptops and integrated graphics, classic Anime4K &amp; GAN restoration for daily watching, or native WebGPU ONNX neural networks for maximum clarity.</p>
+      </div>
+      <div class="bento-grid">
+        <article class="card card-accent">
+          <div class="card-tag mono">ONNX WEBGPU AI</div>
+          <h3 data-t="engAiTitle">SPAN 2× &amp; Real-ESRGAN Compact 4×</h3>
+          <p data-t="engAiDesc">NTIRE 2024 SPAN Modern Anime 2× (MIT) and Real-ESRGAN Compact 4× (BSD-3) execute natively on WebGPU inside a dedicated worker with full-RGB motion-gated fusion so fast pans never ghost.</p>
+          <ul class="card-list">
+            <li data-t="engAiLi1">SPAN Modern Anime 2× — 71 ms median (11.2 AI FPS)</li>
+            <li data-t="engAiLi2">Real-ESRGAN Compact 4× — heavy 360p/480p recovery</li>
+            <li data-t="engAiLi3">Zero external CDN downloads — models bundled locally</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-tag mono">&lt; 2 MS SPATIAL SHADERS</div>
+          <h3 data-t="engSpatialTitle">AMD FSR 1.0 &amp; ArtFidelity</h3>
+          <p data-t="engSpatialDesc">WGSL implementations tuned for compressed video streams. Clean directional edge reconstruction and contrast-adaptive sharpening with zero H.264 banding worms or double-edge ringing.</p>
+          <ul class="card-list">
+            <li data-t="engSpatialLi1">AMD FSR 1.0 (EASU + RCAS) — anime, 3D &amp; live-action</li>
+            <li data-t="engSpatialLi2">ArtFidelity (Soft CNN 2× + RCAS) — Blu-ray &amp; 1080p</li>
+            <li data-t="engSpatialLi3">1.1–1.8 ms GPU cost — smooth even on integrated GPUs</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-tag mono">12 ANIME4K &amp; GAN MODES</div>
+          <h3 data-t="engA4kTitle">Complete Anime4K &amp; Neural Suite</h3>
+          <p data-t="engA4kDesc">Every classic Anime4K mode (Fast A, Balanced B, Quality C, HQ Soft AA, HQ Sharp BB, Compression Repair CA) plus Neural ×2, CNN Restore ×2, GAN ×3, and Cinema GAN ×4.</p>
+          <ul class="card-list">
+            <li data-t="engA4kLi1">Adjustable Strength slider (0–100%) with live preview</li>
+            <li data-t="engA4kLi2">Output caps up to native 4K (2160p) + HiDPI scaling</li>
+            <li data-t="engA4kLi3">Per-site saved profiles &amp; Hold-to-Compare button</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="card-tag mono">60 FPS &amp; UNIVERSAL PLAYERS</div>
+          <h3 data-t="engMotionTitle">RIFE v4 60 FPS &amp; Auto CORS Unlock</h3>
+          <p data-t="engMotionDesc">Interpolate 24 FPS anime up to 60 FPS with RIFE v4 AI or lightweight Frame Blend. Works across HTML5, Shadow DOM, and nested iframe players with session-scoped automatic CORS unlock.</p>
+          <ul class="card-list">
+            <li data-t="engMotionLi1">Zero layout shift when toggling or entering fullscreen</li>
+            <li data-t="engMotionLi2">Handles 302 CDN redirects without reloading the tab</li>
+            <li data-t="engMotionLi3">Optional audio sync delay for frame-interpolated streams</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-t="benchKicker">MEASURED IN REAL CHROME WEBGPU</span>
+        <h2 class="section-title" data-t="benchTitle">Real Numbers, Not Marketing Claims</h2>
+        <p class="section-desc" data-t="benchDesc">Benchmarked in headless Playwright Chrome on real NVIDIA WebGPU hardware using a standardized 720p anime fixture (Sobel edge sharpness gain &amp; median frame time).</p>
+      </div>
+      <div class="bench-layout">
+        <div class="bench-card">
+          <h3 class="bench-sub" data-t="benchSharpTitle">Sobel Edge Sharpness Gain (Higher = Crisper Lineart)</h3>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">SPAN Modern Anime 2× <span class="pill-mini">ONNX AI</span></span><span class="bar-val mono">1.765×</span></div><div class="bar-track"><div class="bar-fill bar-fill-ai" style="width: 100%"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">Anime4K HQ Sharp (BB)</span><span class="bar-val mono">1.595×</span></div><div class="bar-track"><div class="bar-fill" style="width: 84%"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">Cinema GAN Restore ×4</span><span class="bar-val mono">1.580×</span></div><div class="bar-track"><div class="bar-fill" style="width: 82%"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">Anime4K Quality (C — Default)</span><span class="bar-val mono">1.482×</span></div><div class="bar-track"><div class="bar-fill" style="width: 73%"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">Real-ESRGAN Compact 4× <span class="pill-mini">ONNX AI</span></span><span class="bar-val mono">1.299×</span></div><div class="bar-track"><div class="bar-fill bar-fill-ai" style="width: 58%"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">ArtFidelity (Soft CNN 2× + RCAS)</span><span class="bar-val mono">1.158×</span></div><div class="bar-track"><div class="bar-fill bar-fill-soft" style="width: 44%"></div></div></div>
+          <div class="bar-row"><div class="bar-meta"><span class="bar-label">AMD FSR 1.0 (EASU + RCAS)</span><span class="bar-val mono">1.119×</span></div><div class="bar-track"><div class="bar-fill bar-fill-soft" style="width: 40%"></div></div></div>
+        </div>
+        <div class="bench-stats-col">
+          <div class="stat-highlight">
+            <div class="stat-kicker mono" data-t="statWinKicker">V3.0 WEBGPU OPTIMIZATION</div>
+            <div class="stat-big grad-text mono">66×</div>
+            <div class="stat-title" data-t="statWinTitle">Faster ONNX AI Inference on WebGPU</div>
+            <p class="stat-copy" data-t="statWinCopy">By patching symbolic output tensor dimensions in our ONNX graphs and adding GPU pre-resize + buffer reuse, SPAN 2× dropped from 8,600 ms (silent WASM fallback) to <strong>71 ms median</strong> natively on WebGPU.</p>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat"><div class="mini-val mono">1.5 ms</div><div class="mini-lbl" data-t="miniSpatial">FSR 1.0 / ArtFidelity / Anime4K GPU time</div></div>
+            <div class="mini-stat"><div class="mini-val mono">30.8 MB</div><div class="mini-lbl" data-t="miniSize">Total zipped extension (all AI models bundled)</div></div>
+            <div class="mini-stat"><div class="mini-val mono">179</div><div class="mini-lbl" data-t="miniTests">Automated Jest + Playwright E2E checks</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="versus" class="section container">
+      <div class="section-head">
+        <span class="section-kicker" data-t="vsKicker">FEATURE MATRIX</span>
+        <h2 class="section-title" data-t="vsTitle">How AniLens 3.0 Stacks Up</h2>
+        <p class="section-desc" data-t="vsDesc">Built on modern WebGPU instead of legacy WebGL wrappers.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="vs-table">
+          <thead><tr><th data-t="colFeature">Capability</th><th class="col-anilens">AniLens 3.0</th><th>Anime4Nerd</th><th>NexVid</th><th>Kirameki</th></tr></thead>
+          <tbody>
+            <tr><td data-t="rowOnnx">Native WebGPU ONNX AI (SPAN 2× / Real-ESRGAN 4×)</td><td class="col-anilens"><span class="chk-yes">✓</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td></tr>
+            <tr><td data-t="rowFsr">AMD FSR 1.0 (EASU + RCAS) &amp; ArtFidelity Shaders</td><td class="col-anilens"><span class="chk-yes">✓</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td></tr>
+            <tr><td data-t="rowA4k">Complete Anime4K + Neural/GAN 4× WebGPU Suite</td><td class="col-anilens"><span class="chk-yes" data-t="valModes">✓ 12 modes</span></td><td><span class="chk-mid">Anime4K</span></td><td><span class="chk-mid">Anime4K</span></td><td><span class="chk-mid">Anime4K</span></td></tr>
+            <tr><td data-t="rowRife">RIFE v4 60 FPS AI Frame Interpolation</td><td class="col-anilens"><span class="chk-yes">✓</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td><td><span class="chk-yes">✓</span></td></tr>
+            <tr><td data-t="rowCors">Automatic Session-Scoped CORS Unlock (Iframe / CDN)</td><td class="col-anilens"><span class="chk-yes" data-t="valAuto">✓ Auto</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td><td><span class="chk-no">—</span></td></tr>
+            <tr><td data-t="rowPrivacy">100% Local GPU — Zero Cloud, Zero Telemetry, Free</td><td class="col-anilens"><span class="chk-yes" data-t="valFree">✓ Free</span></td><td><span class="chk-yes">✓</span></td><td><span class="chk-mid">Freemium</span></td><td><span class="chk-yes">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="privacy" class="section container">
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <img src="assets/ui-live.webp" alt="AniLens 3.0 live WebGPU popup interface" loading="lazy" />
+          <div class="showcase-body">
+            <span class="card-tag mono" data-t="uiTag">DESIGNED FOR DAILY WATCHING</span>
+            <h3 data-t="uiTitle">Clean Popup, Live Telemetry &amp; Instant Hold-to-Compare</h3>
+            <p data-t="uiDesc">Switch presets in one click, hold the comparison button to inspect the untouched source instantaneously, toggle with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, and keep separate saved profiles for every streaming site.</p>
+          </div>
+        </article>
+        <article class="showcase-card">
+          <img src="assets/privacy-gpu.webp" alt="100% Local WebGPU GPU execution with zero cloud uploads" loading="lazy" />
+          <div class="showcase-body">
+            <span class="card-tag mono" data-t="privTag">100% LOCAL &amp; PRIVATE BY DESIGN</span>
+            <h3 data-t="privTitle">Your Video Never Leaves Your Graphics Card</h3>
+            <p data-t="privDesc">Every WGSL shader, ONNX AI model, and WASM runtime is packaged locally inside the extension. Zero external APIs, zero analytics, zero browsing-history tracking, and strict respect for DRM.</p>
+            <a class="inline-link" href="https://raw.githubusercontent.com/awdas221/AniLens/refs/heads/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-t="privLink">Read Full Privacy Policy →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq" class="section container">
+      <div class="section-head"><span class="section-kicker">FAQ</span><h2 class="section-title" data-t="faqTitle">Common Questions</h2></div>
+      <div class="faq-list">
+        <details class="faq-item" open><summary data-t="faq1Q">Which browsers and GPUs are supported?</summary><p data-t="faq1A">AniLens 3.0 works on Google Chrome 116+ and any Chromium browser with WebGPU enabled (Microsoft Edge, Brave, Opera, Vivaldi, Yandex Browser). AMD FSR 1.0 and Anime4K Fast/Balanced run smoothly on integrated GPUs; a dedicated GPU is recommended for SPAN 2× AI, Real-ESRGAN 4×, and RIFE 60 FPS.</p></details>
+        <details class="faq-item"><summary data-t="faq2Q">Why does AniLens work on sites where other upscalers show a CORS error?</summary><p data-t="faq2A">Many anime sites host video files on separate cross-origin CDNs behind 302 redirects, which taints WebGPU canvas access. AniLens uses session-scoped declarativeNetRequest rules tied strictly to the active tab and requested media host to unlock GPU pixel reads safely without reloading the page.</p></details>
+        <details class="faq-item"><summary data-t="faq3Q">Does AniLens work on Netflix or DRM-protected streams?</summary><p data-t="faq3A">No. AniLens never attempts to bypass DRM. Hardware-protected DRM video streams are safely detected and left untouched. It works on standard HTML5, Shadow DOM, and iframe video players.</p></details>
+        <details class="faq-item"><summary data-t="faq4Q">Which upscaling mode should I choose?</summary><p data-t="faq4A">Start with <strong>Anime4K Quality</strong> (default, &lt; 2 ms GPU) for balanced crispness on any GPU. Switch to <strong>SPAN Modern Anime 2× (AI)</strong> for maximum lineart sharpness on blurry 480p–720p streams with a dedicated GPU, or <strong>AMD FSR 1.0</strong> / <strong>ArtFidelity</strong> for clean 1080p Blu-ray rips and non-anime video.</p></details>
+        <details class="faq-item"><summary data-t="faq5Q">Is AniLens really free and private?</summary><p data-t="faq5A">Yes. There are no subscriptions, no accounts, no cloud servers, and zero telemetry. Every byte of video processing happens locally on your machine's GPU.</p></details>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="final-cta">
+        <h2 data-t="finalTitle">Ready to Watch Anime in Real 4K?</h2>
+        <p data-t="finalSub">Install AniLens 3.0 in one click from the Chrome Web Store. Free forever, 100% local on WebGPU.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/cnfadfkodeodadlnjlbhlokandmhfhnm" target="_blank" rel="noopener noreferrer" data-t="ctaInstallHero">Add to Chrome — Free</a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/awdas221/AniLens" target="_blank" rel="noopener noreferrer" data-t="ctaGithub">View on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-left"><img src="assets/icon.png" alt="" width="22" height="22" class="brand-icon" /><span>AniLens 3.0 — WebGPU AI Anime 4K Upscaler</span></div>
+    <div class="footer-links">
+      <a href="https://chromewebstore.google.com/detail/cnfadfkodeodadlnjlbhlokandmhfhnm" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+      <a href="https://raw.githubusercontent.com/awdas221/AniLens/refs/heads/main/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-t="footerPrivacy">Privacy Policy</a>
+      <a href="https://github.com/awdas221/AniLens" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
