@@ -1,60 +1,34 @@
-# AniLens — Real-Time Anime Upscaling Extension
+# AniLens 3.0 — Local WebGPU Anime & Video Upscaler
 
-**AniLens** is a browser extension designed to enhance and upscale anime in real-time. Say goodbye to the blurry, low-quality artifacts of older titles or low-resolution streams.
+AniLens is a Chromium extension that upscales anime and browser video in real time on your own GPU using WebGPU.
 
-**[Available on Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm)**
+- **Interactive Before / After Demo (real anime frames):** https://awdas221.github.io/AniLens/
+- **Chrome Web Store:** https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm
+- **Privacy Policy:** [PRIVACY.md](./PRIVACY.md)
 
----
+![AniLens 3.0](./docs/assets/og-banner.jpg)
 
-## 🌟 The Problem & The Solution
+## What is inside v3.0
 
-The project started from a frustration with the "ultra-terrible" quality of classic anime available online. While high-end solutions like **Anime4K** and **ONNX** models (CNN, GUN, ESRGAN) exist, they are often difficult to implement in-browser without sacrificing performance.
+- **Local ONNX WebGPU AI** (recommended for dedicated GPUs):
+  - `SPAN Modern Anime 2x` (`2x_ModernSpanimationV1`, MIT) — ~71 ms median on desktop NVIDIA WebGPU, motion-gated RGB blending so fast pans don't ghost.
+  - `Real-ESRGAN Compact 4x` (`realesr-animevideov3`, BSD-3) — heavy restoration for low-bitrate 360p/480p video.
+- **Fast WGSL Spatial Shaders (< 2 ms, runs fine on integrated graphics):**
+  - `AMD FSR 1.0 (EASU + RCAS)` tuned with a noise floor for compressed H.264 streams (works well on live-action and 3D too).
+  - `ArtFidelity` (Soft CNN 2x + 1px RCAS) for clean 1080p sources without over-sharpening.
+- **Full Anime4K & Neural Suite:** 6 Anime4K presets (`A`, `B`, `C`, `AA`, `BB`, `CA`), `Neural x2`, `CNN Restore x2`, `GAN x3`, and `Cinema GAN x4`.
+- **Frame Interpolation:** `RIFE v4` and lightweight `Frame Blend` up to 60 FPS with optional audio delay.
+- **Player & CORS Handling:** Detects HTML5, Shadow DOM, and nested iframe players. Uses tab-scoped `declarativeNetRequestWithHostAccess` rules for cross-origin CDN redirects without reloading the whole page.
+- **Local & Private:** All models, shaders, and WASM are bundled inside the extension. No cloud uploads, no analytics, and DRM streams are never bypassed.
 
-**AniLens** bridges this gap by intercepting the video stream and redrawing it through a high-performance rendering pipeline, giving you sharp lines and restored details instantly.
+## Benchmarks (Playwright Chrome, NVIDIA WebGPU, 720p anime fixture)
 
-## ✨ Features
-
-* **Real-Time Processing:** Enhances every frame as you watch.
-* **Advanced Scalers:** Choose between various shaders like **Anime4K** or neural network models.
-* **WebGPU Powered:** Uses the latest WebGPU API to ensure high performance where standard WebGL or JavaScript would be too slow.
-* **High Compatibility:** Successfully bypasses **CORS** restrictions using dynamic `declarativeNetRequest` rules, allowing it to work on almost any streaming platform.
-
----
-
-## 🛠 Technical Deep Dive
-
-* **The Pipeline:** The extension intercepts the video stream from the HTML5 player and passes it through a chain of custom filters and neural networks.
-* **Performance:** To handle the heavy lifting of neural networks, I utilized **WebGPU** to offload processing to the GPU, ensuring a smooth framerate.
-* **CORS Workaround:** One of the biggest challenges was video capturing across different domains. This was solved by implementing dynamic rules to modify headers, making the extension stable across diverse players.
-
----
-
-## 🖼 Comparison (Before vs. After)
-
-**Scaler used:** *Anime4K Mode A*
-<img width="1640" height="664" alt="Новый проект" src="https://github.com/user-attachments/assets/abb052c1-64e5-4572-8a4b-f6f409f02ca4" />
-| Original Video | Enhanced with AniLens |
-
-<img width="396" height="392" alt="image" src="https://github.com/user-attachments/assets/172349fe-fb12-4d18-9026-f3681678cbe3" />
-
----
-
-## 🚀 Installation & Development
-
-### For Users
-
-1. Install it directly from the [Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm).
-2. Open your favorite anime streaming site.
-3. Activate AniLens from the extension bar and choose your Scaler.
-
-
----
-
-## 💬 Feedback
-
-This is my first public project, and I am eager to improve it.
-
-* **Found a bug?** Please [open an issue](https://www.google.com/search?q=https://github.com/your-username/anilens/issues).
-* **Doesn't work on a specific site?** Let me know, and I will adjust the `declarativeNetRequest` rules.
-
----
+| Mode | Median GPU Time | Sobel Sharpness Gain |
+| --- | --- | --- |
+| SPAN Modern Anime 2x (ONNX AI) | 71 ms (11.2 AI FPS) | 1.765x |
+| Anime4K HQ Sharp (BB) | 1.1–1.8 ms | 1.595x |
+| Cinema GAN Restore x4 | 1.1–1.8 ms | 1.580x |
+| Anime4K Quality (C, default) | 1.1–1.8 ms | 1.482x |
+| Real-ESRGAN Compact 4x (ONNX AI) | 245–294 ms | 1.299x |
+| ArtFidelity (Soft CNN 2x + RCAS) | 1.1–1.8 ms | 1.158x |
+| AMD FSR 1.0 (EASU + RCAS) | 1.1–1.8 ms | 1.119x |
