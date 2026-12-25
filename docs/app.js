@@ -7,8 +7,8 @@
       labelBefore: { en: 'ORIGINAL 540p', ru: 'ОРИГИНАЛ 540p' },
       labelAfter: { en: 'ANILENS 3.0 • SPAN 2× AI', ru: 'ANILENS 3.0 • SPAN 2× AI' },
       caption: {
-        en: 'Violet Evergarden (960×540 source → 1920×1080 real SPAN Modern Anime 2× ONNX WebGPU output). Notice crisp hair strands, clean skin shading, and zero halo ringing.',
-        ru: 'Violet Evergarden (исходник 960×540 → 1920×1080 на реальной нейросети SPAN Modern Anime 2× ONNX WebGPU). Чёткие пряди волос, чистые контуры и ноль ореолов.'
+        en: 'Violet Evergarden · 960×540 → 1920×1080 with SPAN Modern Anime 2×. Move the slider across the hair and hat to compare the outlines.',
+        ru: 'Violet Evergarden · 960×540 → 1920×1080 с помощью SPAN Modern Anime 2×. Проведите ползунком по волосам и полям шляпы, чтобы сравнить контуры.'
       }
     },
     fate: {
@@ -53,6 +53,9 @@
       heroTitle: 'Real-Time <span class="grad-text">4K AI Upscaling</span> for Anime in Your Browser',
       heroSub: 'Turn blurry 360p–720p anime streams into sharp 4K video at up to 60 FPS — powered by SPAN 2× ONNX AI, AMD FSR 1.0, Anime4K, GAN 4×, and RIFE v4 running exclusively on your GPU.',
       ctaInstallHero: 'Add to Chrome — Free', ctaDemo: 'Try Live Comparison ↓',
+      compareNextTitle: 'Try it on a video in Chrome',
+      compareNextHint: 'Play a video on a supported site, open AniLens and turn on “Enable on this site”. Press and hold the preview button to see the original.',
+      getHelp: 'Support',
       trustModes: 'GPU & AI modes', trustShader: 'spatial shaders', trustCloud: 'cloud uploads / trackers', trustBrowsers: 'Chrome 116+ • Edge • Brave • Yandex • Opera',
       compareKicker: 'REAL ANIME FRAMES — ZERO AI PLACEHOLDER ART', compareTitle: 'Drag to See the Real Difference',
       compareDesc: 'Compare native compressed streams against real AniLens 3.0 WebGPU outputs. Switch scenes or enable 2× Detail Zoom to inspect ink lines and compression cleanup pixel-by-pixel.',
@@ -106,6 +109,9 @@
       heroTitle: 'AI-апскейл аниме до <span class="grad-text">4K в реальном времени</span> прямо в браузере',
       heroSub: 'Превращает размытые потоки 360p–720p в чёткое 4K-видео до 60 FPS — нейросети SPAN 2× ONNX AI, AMD FSR 1.0, Anime4K, GAN 4× и RIFE v4 работают исключительно на вашей видеокарте.',
       ctaInstallHero: 'Установить в Chrome — Бесплатно', ctaDemo: 'Сравнить До / После ↓',
+      compareNextTitle: 'Попробуйте на своём видео в Chrome',
+      compareNextHint: 'Запустите видео на совместимом сайте, откройте AniLens и включите «Enable on this site». Для сравнения зажмите «Hold to preview original».',
+      getHelp: 'Поддержка',
       trustModes: 'режимов GPU и AI', trustShader: 'шейдеры на кадр', trustCloud: 'облака и трекеров', trustBrowsers: 'Chrome 116+ • Яндекс • Edge • Brave • Opera',
       compareKicker: 'РЕАЛЬНЫЕ КАДРЫ АНИМЕ — НОЛЬ ИИ-КАРТИНОК', compareTitle: 'Потяните ползунок и оцените разницу',
       compareDesc: 'Сравните исходный сжатый стрим с реальным выводом AniLens 3.0 на WebGPU. Переключайте сцены и включайте 2× Зум, чтобы рассмотреть контуры и удаление артефактов сжатия.',
@@ -256,6 +262,20 @@
   sweepBtn.addEventListener('click', () => { if (sweepRaf) stopSweep(); else startSweep(); });
   document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
   const params = new URLSearchParams(window.location.search);
+  // Forward only known campaign labels. No visitor IDs, storage or analytics SDK.
+  const channels = new Map([
+    ['reddit', 'community'], ['dtf', 'community'], ['habr', 'article'],
+    ['youtube', 'video'], ['telegram', 'social'], ['github', 'referral']
+  ]);
+  const incoming = params.get('utm_source');
+  const source = channels.has(incoming) ? incoming : 'anilens_site';
+  document.querySelectorAll('a[href^="https://chromewebstore.google.com/detail/"]').forEach(link => {
+    const url = new URL(link.href);
+    url.searchParams.set('utm_source', source);
+    url.searchParams.set('utm_medium', channels.get(source) || 'referral');
+    url.searchParams.set('utm_campaign', 'anilens_compare_v1');
+    link.href = url.href;
+  });
   const urlLang = params.get('lang');
   const autoLang = urlLang === 'ru' || urlLang === 'en' ? urlLang : (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
   setSplit(50);
