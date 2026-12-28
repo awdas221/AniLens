@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=315.2">
-  <script src="app.js?v=315.2" defer></script>
+  <script src="app.js?v=315.3" defer></script>
 </head>
 <body id="top">
   <a href="#compare" class="skip" data-t="skip">Skip to comparison</a>
@@ -99,6 +99,7 @@
           <li><h3 data-t="step3">Pause and compare</h3><p data-t="ex3">Turn off frame smoothing and open Details. Drag across a line or an eye to compare the same pixels. Hold the preview button for the whole frame.</p></li>
         </ol>
         <div class="shortcut"><span data-t="key">Toggle on this site</span><span><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd></span></div>
+        <a class="inline" id="setup-help" href="https://github.com/awdas221/AniLens/blob/main/guide/setup.md" target="_blank" rel="noopener noreferrer"><span data-t="setupHelp">Illustrated setup guide</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
       <figure class="panel-art">
         <div class="orbit" aria-hidden="true"></div>
@@ -121,6 +122,7 @@
         <h3 data-t="quality">Quality at 24 fps</h3>
         <p data-t="speedText">On one RTX 5060 Ti desktop, all tested 24 fps frames finished within budget. For 60 fps, try Balanced or turn on automatic quality reduction in Advanced.</p>
         <details><summary><span data-t="benchmark">See how we measured</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary><p data-t="benchNote">We tested the same SR model locally at 82% strength in Chromium using the 3.1.4 test build. Version 3.1.5 uses the same SR code and weights. In fixed-resolution 24 fps runs, Quality processed 17,280 of 17,280 frame positions at 720p and 14,400 of 14,400 at 1080p, with and without stabilization. On 1080p60, fixed Quality processed 68.19% of positions. Automatic adjustment processed 99.15%, with 97.59% of all expected frames on time. Your GPU, browser, player and video affect the result.</p></details>
+        <a class="inline" id="timing" href="performance.html?lang=en&amp;fps=24"><span data-t="measureLink">Compare 24 and 60 fps</span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
       </div>
     </section>
     <section class="wrap faq" id="faq">
@@ -144,7 +146,7 @@
         <details>
           <summary><span data-t="q4">What if a video stops loading?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
           <p data-t="a4">Version 3.1.5 fixes a case where AniLens could interrupt the next video segment. It leaves the player’s fetch and XHR requests unchanged. If playback stops, switch off AniLens for that site and reload. Please report the site, browser version, mode and whether the problem follows a seek. Leave out private video links and tokens.</p>
-          <a class="inline" href="https://github.com/awdas221/AniLens/issues" target="_blank" rel="noopener noreferrer"><span data-t="bug">Report an issue</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          <a class="inline" href="https://github.com/awdas221/AniLens/issues/new?template=playback.yml" target="_blank" rel="noopener noreferrer"><span data-t="playbackReport">Report a playback problem</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
         </details>
         <details>
           <summary><span data-t="q5">Can I support development?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>

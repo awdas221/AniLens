@@ -82,7 +82,10 @@
       "refBar": "Compare the reference with AniLens SR",
       "refHelp": "Replace the original on the left with a separate reference illustration",
       "refReadout": "of the reference visible",
-      "refNote": "The left side shows a reference illustration. The right side shows AniLens SR output."
+      "refNote": "The left side shows a reference illustration. The right side shows AniLens SR output.",
+      "setupHelp": "Illustrated setup guide",
+      "measureLink": "Compare 24 and 60 fps",
+      "playbackReport": "Report a playback problem"
     },
     "ru": {
       "siteTitle": "AniLens SR ×2 · Нейросеть для апскейла аниме в Chrome",
@@ -165,7 +168,10 @@
       "refBar": "Сравнить эталон с AniLens SR",
       "refHelp": "Заменить оригинал слева отдельной иллюстрацией для сравнения",
       "refReadout": "эталона видно",
-      "refNote": "Слева художественный эталон. Справа результат AniLens SR."
+      "refNote": "Слева художественный эталон. Справа результат AniLens SR.",
+      "setupHelp": "Инструкция со скриншотами",
+      "measureLink": "Сравнить 24 и 60 кадров/с",
+      "playbackReport": "Сообщить о проблеме с видео"
     }
   };
   const scenes = new Map([["lashes",[1321,920],0.45,0.429,1.34],["neon",[1200,675],0.446,0.435,1.45],["iris",[1798,1079],0.438,0.447,1.24],["sunset",[1085,1079],0.546,0.381,1.39],["silver",[1200,675],0.42,0.393,1.56],["ruby",[1200,675],0.53,0.555,1.4]].map(([key, grid, x, y, zoom]) => [key, { grid, x, y, zoom }]));
@@ -231,6 +237,10 @@
     const lang = copy[locale];
     document.documentElement.lang = locale;
     document.title = lang.siteTitle;
+    const guide = $('#setup-help');
+    if (guide) guide.href = 'https://github.com/awdas221/AniLens/blob/main/guide/setup' + (locale === 'ru' ? '.ru' : '') + '.md';
+    const timing = $('#timing');
+    if (timing) timing.href = 'performance.html?lang=' + locale + '&fps=24';
     for (const el of all('[data-t]')) el.textContent = lang[el.dataset.t];
     for (const el of all('[data-aria]')) el.setAttribute('aria-label', lang[el.dataset.aria]);
     for (const btn of all('[data-lang]')) btn.setAttribute('aria-pressed', String(locale === btn.dataset.lang));
@@ -339,7 +349,7 @@
   // Only known campaign names go into the store link. No visitor IDs.
   const channels = new Map([
     ['reddit', 'community'], ['dtf', 'community'], ['habr', 'article'],
-    ['youtube', 'video'], ['telegram', 'social'], ['github', 'referral']
+    ['youtube', 'video'], ['telegram', 'social'], ['boosty', 'social'], ['github', 'referral']
   ]);
   const incoming = params.get('utm_source');
   const source = channels.has(incoming) ? incoming : 'anilens_site';

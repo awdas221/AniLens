@@ -1,0 +1,46 @@
+name: Picture quality / Качество изображения
+description: Blur, flicker, halos, lost lines or slow processing. / Размытие, мерцание, артефакты или низкая скорость.
+title: "[Image] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This report is public.** Leave out private links, cookies, tokens, account details and unedited logs.
+
+        **Обращение открыто всем.** Не прикладывай личные ссылки, cookies, токены, данные аккаунта и необработанные логи.
+  - type: input
+    id: site
+    attributes:
+      label: Website domain / Домен сайта
+      description: Domain only. For the demo, use the scene name. / Только домен. Для демо укажи сцену.
+      placeholder: example.org
+  - type: dropdown
+    id: symptom
+    attributes:
+      label: What happened? / Что произошло?
+      options:
+        - Blur or missing lines / Размытие или пропавшие линии
+        - Halos or thick outlines / Ореолы или толстые контуры
+        - Flicker or ghosting / Мерцание или шлейфы
+        - Colour shift / Изменение цвета
+        - Low frame rate / Низкая частота кадров
+        - Other / Другое
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What did you see, and how can we reproduce it? / Как повторить и что видно?
+      description: |
+        Indicate which detail changes, and whether it happens on pause, in motion or both.
+        Укажи участок кадра и уточни, виден ли дефект на паузе, в движении или в обоих случаях.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: AniLens version, browser and OS / Версия AniLens, браузер и ОС
+      description: Find the extension version at chrome://extensions. / Версия расширения указана на странице chrome://extensions.
+  - type: input
+    id: processing
+    attributes:
+      label: Preset, strength and GPU / Профиль, интенсивность и видеокарта
+      placeholder: AniLens SR ×2, Quality, 82%, 1080p24, RTX 3060

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101017">
+  <title>AniLens SR ×2 · GPU benchmarks</title>
+  <meta name="description" content="Compare AniLens SR ×2 processing time at 720p and 1080p. See how many frames finished within budget on an RTX 5060 Ti. Inspect the results or download the CSV.">
+  <link rel="canonical" href="https://awdas221.github.io/AniLens/performance.html">
+  <link rel="icon" type="image/png" href="assets/icon.png?v=315">
+  <meta property="og:image" content="https://awdas221.github.io/AniLens/assets/og-banner.jpg?v=315.2">
+  <link rel="stylesheet" href="performance.css?v=315.1">
+  <script src="performance.js?v=315.1" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="assets/icon.png?v=315" width="36" height="36" alt="">AniLens</a>
+    <a id="demo" href="./#compare"><span data-t="nav">Compare scenes</span></a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" lang="en" aria-label="English" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" lang="ru" aria-label="Русский" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+  </header>
+  <main>
+    <p class="eyebrow"><span aria-hidden="true">✦</span> AniLens SR ×2　/　WebGPU</p>
+    <h1><span data-t="heading">Can the GPU keep up?</span></h1>
+    <p class="lead"><span data-t="lead">Choose a format to compare processing time with the interval between frames. The figures come from tests on one GPU.</span></p>
+    <div class="workspace">
+      <form id="filters">
+        <fieldset><legend><span data-t="source">Source</span></legend><div class="switch"><label><input name="source" type="radio" value="720" ><span>720p</span></label><label><input name="source" type="radio" value="1080" checked><span>1080p</span></label></div></fieldset>
+        <fieldset><legend><span data-t="rate">Frame rate</span></legend><div class="switch"><label><input name="rate" type="radio" value="24" ><span>24 fps</span></label><label><input name="rate" type="radio" value="60" checked><span>60 fps</span></label></div></fieldset>
+        <label class="picker" for="height"><span data-t="view">Player height</span><select id="height" name="height"><option value="all">All four sizes</option></select></label>
+        <div class="budget"><span data-t="frame">Frame budget</span><strong id="budget">16.67 ms</strong></div>
+      </form>
+      <section id="chart" aria-label="Frame timing comparison">
+        <div class="chart-head"><span class="device"><span data-t="device">Measured on an NVIDIA GeForce RTX 5060 Ti</span></span>
+          <button type="button" id="share">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15l6-6m-4-3 2-2a5 5 0 0 1 7 7l-4 4m-3 3-2 2a5 5 0 0 1-7-7l4-4"/></svg><span data-t="state">Share this view</span>
+          </button>
+        </div>
+        <span id="feedback" role="status"></span>
+        <div id="results" aria-live="polite" aria-atomic="true"></div>
+        <p id="tiers" hidden></p>
+        <p id="bad" role="alert" hidden><span data-t="bad">The benchmark table could not be loaded. Open the test method or download the CSV below.</span></p>
+        <noscript>Enable JavaScript to filter sessions, or use the links below for the full results.</noscript>
+      </section>
+    </div>
+    <section class="advice"><h2><span data-t="hint">Where to start</span></h2><p id="tip">At 60 fps, try Balanced or turn on automatic quality reduction. The adaptive mode can switch tiers while the video is playing.</p></section>
+    <details><summary><span data-t="method">How to read the chart</span></summary><p><span data-t="p1">On time means the GPU finished within one frame interval. Late results took longer, and missing frames had no finished result. The browser counts dropped frames separately.</span></p><p><span data-t="p2">The p95 value is the 95th percentile of processing time in one run. With all sizes selected, the range spans four separate runs.</span></p><p><span data-t="p3">We used Chromium with WebGPU, AniLens 3.1.4 and strength 82%. Version 3.1.5 uses the same SR code and weights. The 60 fps test changed frame timestamps to stress the GPU. These measurements exclude network and display latency.</span></p></details>
+    <footer><strong><span data-t="links">Explore the data</span></strong>
+      <a id="guide" href="https://github.com/awdas221/AniLens/blob/main/guide/setup.md"><span data-t="setup">Setup guide</span></a>
+      <a id="method" href="https://github.com/awdas221/AniLens/blob/main/guide/performance.md"><span data-t="notes">Test method</span></a>
+      <a download href="assets/bench/anilens-sr-314.csv"><span data-t="csv">Download 48 sessions</span> ↓</a>
+    </footer>
+  </main>
+</body>
+</html>
