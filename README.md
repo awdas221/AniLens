@@ -63,4 +63,8 @@ This repository hosts the website, documentation and timing data. Install the ex
 
 Please leave out private playback links and account information. Include the site name, browser, extension version, GPU and steps to reproduce the issue.
 
-Every feature is free. [Give once](https://boosty.to/awdas/donate) or [support AniLens monthly on Boosty](https://boosty.to/awdas/about?locale=en_US). Contributions help fund a workstation with an RTX 5090 for training AniLens SR and testing how well fine lines hold up in motion.
+**We’re working toward a breakthrough in real-time video upscaling, with anime as our main focus.** We want old episodes and heavily compressed streams to look sharp on a big screen, preserve the original artwork and play smoothly on everyday PCs.
+
+We’re raising funds for an RTX 5090 workstation to train larger models and apply what we learn to the compact AniLens SR model that runs in Chrome.
+
+All AniLens features are free. [Give once](https://boosty.to/awdas/donate) or [support AniLens monthly on Boosty](https://boosty.to/awdas/about?locale=en_US).
