@@ -85,7 +85,8 @@
       "refNote": "The left side shows a reference illustration. The right side shows AniLens SR output.",
       "setupHelp": "Illustrated setup guide",
       "measureLink": "Compare 24 and 60 fps",
-      "playbackReport": "Report a playback problem"
+      "playbackReport": "Report a playback problem",
+      "updateTitle": "What's new in 3.1.5"
     },
     "ru": {
       "siteTitle": "AniLens SR ×2 · Нейросеть для апскейла аниме в Chrome",
@@ -171,7 +172,8 @@
       "refNote": "Слева художественный эталон. Справа результат AniLens SR.",
       "setupHelp": "Инструкция со скриншотами",
       "measureLink": "Сравнить 24 и 60 кадров/с",
-      "playbackReport": "Сообщить о проблеме с видео"
+      "playbackReport": "Сообщить о проблеме с видео",
+      "updateTitle": "Что нового в 3.1.5"
     }
   };
   const scenes = new Map([["lashes",[1321,920],0.45,0.429,1.34],["neon",[1200,675],0.446,0.435,1.45],["iris",[1798,1079],0.438,0.447,1.24],["sunset",[1085,1079],0.546,0.381,1.39],["silver",[1200,675],0.42,0.393,1.56],["ruby",[1200,675],0.53,0.555,1.4]].map(([key, grid, x, y, zoom]) => [key, { grid, x, y, zoom }]));
@@ -237,8 +239,11 @@
     const lang = copy[locale];
     document.documentElement.lang = locale;
     document.title = lang.siteTitle;
-    const guide = $('#setup-help');
-    if (guide) guide.href = 'https://github.com/awdas221/AniLens/blob/main/guide/setup' + (locale === 'ru' ? '.ru' : '') + '.md';
+    const files = [['#setup-help', 'guide/setup'], ['#changes', 'guide/3.1.5'], ['#privacy-link', 'PRIVACY']];
+    for (const [selector, path] of files) {
+      const link = $(selector);
+      if (link) link.href = 'https://github.com/awdas221/AniLens/blob/main/' + path + (locale === 'ru' ? '.ru' : '') + '.md';
+    }
     const timing = $('#timing');
     if (timing) timing.href = 'performance.html?lang=' + locale + '&fps=24';
     for (const el of all('[data-t]')) el.textContent = lang[el.dataset.t];

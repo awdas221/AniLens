@@ -6,7 +6,7 @@
 
 **A real-time anime upscaler for Chrome.** AniLens processes the full decoded frame on your GPU as you watch. Our model doubles each dimension, so 720p can become 1440p and 1080p can reach 4K. The player fits the result to your screen.
 
-**New to AniLens?** Try the [interactive comparison](https://awdas221.github.io/AniLens/?lang=en&utm_source=github#compare) first. It works without installing anything. For the controls below, look for version **3.1.5 or later** in Chrome.
+**New to AniLens?** Try the [interactive comparison](https://awdas221.github.io/AniLens/?lang=en&utm_source=github#compare) first. It works without installing anything. For the controls below, look for version **3.1.5 or later** in Chrome. [See what changed in 3.1.5](./guide/3.1.5.md).
 
 ## What happens to a thin line?
 
