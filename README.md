@@ -57,11 +57,13 @@ The extension bundles its models, processes frames locally and keeps preferences
 
 This repository hosts the website, documentation and timing data. Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm?utm_source=github&utm_medium=readme&utm_campaign=anilens_sr_315).
 
-## Help and support
+## Report a problem
 
 [Report playback problems](https://github.com/awdas221/AniLens/issues/new?template=playback.yml) · [Report a visual artifact](https://github.com/awdas221/AniLens/issues/new?template=quality.yml) · [Other issues](https://github.com/awdas221/AniLens/issues)
 
 Please leave out private playback links and account information. Include the site name, browser, extension version, GPU and steps to reproduce the issue.
+
+## Support
 
 **We’re working toward a breakthrough in real-time video upscaling, with anime as our main focus.** We want old episodes and heavily compressed streams to look sharp on a big screen, preserve the original artwork and play smoothly on everyday PCs.
 

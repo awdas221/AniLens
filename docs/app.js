@@ -65,7 +65,7 @@
       "a4": "Version 3.1.5 fixes a case where AniLens could interrupt the next video segment. It leaves the player’s fetch and XHR requests unchanged. If playback stops, switch off AniLens for that site and reload. Please report the site, browser version, mode and whether the problem follows a seek. Leave out private video links and tokens.",
       "bug": "Report an issue",
       "q5": "Can I support development?",
-      "a5": "We’re working toward a breakthrough in real-time video upscaling, with anime as our main focus. We’re raising funds for an RTX 5090 workstation to train larger models and apply what we learn to the compact AniLens SR model that runs in Chrome. All features stay free.",
+      "a5": "We’re working toward a breakthrough in real-time video upscaling, with anime as our main focus. We want old episodes and heavily compressed streams to look sharp on a big screen, preserve the original artwork and play smoothly on everyday PCs.",
       "tip": "Give once",
       "privacy": "Privacy policy",
       "help": "Help",
@@ -87,7 +87,8 @@
       "measureLink": "Compare 24 and 60 fps",
       "playbackReport": "Report a playback problem",
       "updateTitle": "What's new in 3.1.5",
-      "supportMonthly": "Support monthly on Boosty"
+      "supportMonthly": "Support monthly on Boosty",
+      "whyTrain": "We’re raising funds for an RTX 5090 workstation to train larger models and apply what we learn to the compact AniLens SR model that runs in Chrome. All features stay free."
     },
     "ru": {
       "siteTitle": "AniLens SR ×2 · Нейросеть для апскейла аниме в Chrome",
@@ -153,7 +154,7 @@
       "a4": "В 3.1.5 исправили ошибку, из-за которой могла прерываться загрузка следующего фрагмента видео. Расширение больше не меняет запросы плеера через fetch и XHR. Если видео остановилось, выключите AniLens на этом сайте и обновите страницу. Пришлите нам название сайта, версию браузера, режим и уточните, была ли перемотка. Закрытые ссылки и токены присылать не нужно.",
       "bug": "Сообщить об ошибке",
       "q5": "Можно поддержать разработку?",
-      "a5": "Наша цель — прорыв в апскейле видео в реальном времени с упором на аниме. Собираем на станцию с RTX 5090, чтобы обучать более мощные нейросети и переносить их возможности в компактную модель AniLens SR для Chrome. Все функции расширения остаются бесплатными.",
+      "a5": "Наша цель — прорыв в апскейле видео в реальном времени с упором на аниме. Хотим, чтобы даже старые серии и сильно сжатые видео выглядели чётко на большом экране, сохраняли авторский рисунок и шли плавно на обычном ПК.",
       "tip": "Поддержать разово",
       "privacy": "Конфиденциальность",
       "help": "Помощь",
@@ -175,7 +176,8 @@
       "measureLink": "Сравнить 24 и 60 кадров/с",
       "playbackReport": "Сообщить о проблеме с видео",
       "updateTitle": "Что нового в 3.1.5",
-      "supportMonthly": "Подписка на Boosty · 299 ₽ в месяц"
+      "supportMonthly": "Подписка на Boosty · 299 ₽ в месяц",
+      "whyTrain": "Собираем на станцию с RTX 5090, чтобы обучать более мощные нейросети и переносить их возможности в компактную модель AniLens SR для Chrome. Все функции расширения остаются бесплатными."
     }
   };
   const scenes = new Map([["lashes",[1321,920],0.45,0.429,1.34],["neon",[1200,675],0.446,0.435,1.45],["iris",[1798,1079],0.438,0.447,1.24],["sunset",[1085,1079],0.546,0.381,1.39],["silver",[1200,675],0.42,0.393,1.56],["ruby",[1200,675],0.53,0.555,1.4]].map(([key, grid, x, y, zoom]) => [key, { grid, x, y, zoom }]));

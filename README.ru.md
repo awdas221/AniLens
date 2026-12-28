@@ -57,11 +57,13 @@
 
 В этом репозитории размещены сайт, инструкции и данные замеров. Установить расширение можно в [Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm?hl=ru&utm_source=github&utm_medium=readme&utm_campaign=anilens_sr_315).
 
-## Помощь и поддержка
+## Сообщить о проблеме
 
 [Видео прерывается](https://github.com/awdas221/AniLens/issues/new?template=playback.yml) · [Проблема с изображением](https://github.com/awdas221/AniLens/issues/new?template=quality.yml) · [Другие обращения](https://github.com/awdas221/AniLens/issues)
 
 Укажи название сайта, браузер, версию расширения, видеокарту и способ повторить ошибку. Не присылай приватные ссылки и данные аккаунта.
+
+## Поддержка
 
 **Наша цель — прорыв в апскейле видео в реальном времени с упором на аниме.** Хотим, чтобы даже старые серии и сильно сжатые видео выглядели чётко на большом экране, сохраняли авторский рисунок и шли плавно на обычном ПК.
 
