@@ -1,283 +1,290 @@
 (() => {
-  const SCENES = {
-    violet: {
-      before: 'assets/violet-span2x-before.webp',
-      after: 'assets/violet-span2x-after.webp',
-      origin: '50% 42%',
-      labelBefore: { en: 'ORIGINAL 540p', ru: 'ОРИГИНАЛ 540p' },
-      labelAfter: { en: 'ANILENS 3.0 • SPAN 2× AI', ru: 'ANILENS 3.0 • SPAN 2× AI' },
-      caption: {
-        en: 'Violet Evergarden · 960×540 → 1920×1080 with SPAN Modern Anime 2×. Move the slider across the hair and hat to compare the outlines.',
-        ru: 'Violet Evergarden · 960×540 → 1920×1080 с помощью SPAN Modern Anime 2×. Проведите ползунком по волосам и полям шляпы, чтобы сравнить контуры.'
-      }
+  'use strict';
+  const copy = {
+    "en": {
+      "siteTitle": "AniLens SR ×2 · Real-time AI anime upscaling for Chrome",
+      "skip": "Skip to comparison",
+      "nav": "Main menu",
+      "demo": "Compare",
+      "about": "How it works",
+      "speed": "Performance",
+      "faq": "FAQ",
+      "chrome": "Add to Chrome",
+      "brand": "ANILENS SR ×2",
+      "claim1": "See anime in",
+      "claim2": "sharper detail.",
+      "lead": "Our AI upscaler refines fine lines, hair and facial details while you watch. AniLens runs on your GPU, right inside the video player.",
+      "free": "Free for Chrome",
+      "local": "Local processing",
+      "data": "Video stays on your device",
+      "cta": "Add to Chrome",
+      "setup": "Get started",
+      "release": "AniLens SR requires version 3.1.5. If the store still shows 3.0.1, the update isn’t available to you yet.",
+      "bar": "Compare the original with AniLens SR",
+      "before": "Original",
+      "after": "AniLens SR ×2",
+      "zoom": "Full frame",
+      "detail": "Zoom in",
+      "loading": "Loading the frame…",
+      "retry": "Reload image",
+      "failed": "Image unavailable",
+      "scene": "Select a scene",
+      "fate": "Fate/stay night",
+      "violet": "Violet Evergarden",
+      "higu": "Higurashi",
+      "yourname": "Your Name",
+      "power": "Strength",
+      "drag": "Drag to compare",
+      "readout": "of the original visible",
+      "setupKicker": "In your player",
+      "how": "Find the right amount of detail.",
+      "howText": "Each site keeps its own settings. For older profiles, use “Try AniLens SR ×2” to switch from your current mode.",
+      "step1": "Enable AniLens for the site",
+      "ex1": "Start a video and open the extension. Select AniLens SR ×2 and the Quality preset.",
+      "step2": "Start at 65%",
+      "ex2": "Raise it to 82% on soft video. For sharp sources, lower the strength if fine lines start looking too heavy.",
+      "step3": "Pause and compare",
+      "ex3": "Turn off frame smoothing and open Details. Drag across a line or an eye to compare the same pixels. Hold the preview button for the whole frame.",
+      "key": "Toggle on this site",
+      "panel": "AniLens controls with the Quality preset and 82% strength",
+      "proof": "Full-resolution input",
+      "scaleTitle": "Every decoded pixel goes in.",
+      "scaleBody": "The model starts with the visible decoded frame, even in a small player. It doubles the width and height before fitting the result to your screen. The source stream is never re-encoded for the model.",
+      "source": "Input",
+      "output": "SR output",
+      "quality": "Quality at 24 fps",
+      "speedText": "On one RTX 5060 Ti desktop, all tested 24 fps frames finished within budget. For 60 fps, try Balanced or turn on automatic quality reduction in Advanced.",
+      "benchmark": "See how we measured",
+      "benchNote": "We tested the same SR model locally at 82% strength in Chromium using the 3.1.4 test build. Version 3.1.5 uses the same SR code and weights. In fixed-resolution 24 fps runs, Quality processed 17,280 of 17,280 frame positions at 720p and 14,400 of 14,400 at 1080p, with and without stabilization. On 1080p60, fixed Quality processed 68.19% of positions. Automatic adjustment processed 99.15%, with 97.59% of all expected frames on time. Your GPU, browser, player and video affect the result.",
+      "more": "Also available",
+      "also": "Try Anime4K, SPAN or Real-ESRGAN for different sources. Frame Blend and RIFE are separate options for smoother motion.",
+      "qa": "Questions about AniLens",
+      "q1": "Does AniLens send the video anywhere?",
+      "a1": "Processing runs locally. The extension includes the model weights and does not upload frames, audio or diagnostics. Your browser still contacts the site and its video servers.",
+      "q2": "What does the comparison show?",
+      "a2": "We passed the four 1280 × 720 stills from the original AniLens demo through the 3.1.5 WebGPU processor in Quality mode. The comparison shows the original and the 2560 × 1440 output at the same display size. The slider reveals two pre-rendered images. Video performance and motion can differ.",
+      "q3": "Which videos work?",
+      "a3": "Use Chrome 116 or later with WebGPU and a regular SDR video. Protected streams, restricted frames and some players prevent access. A 720p input produces up to 1440p with SR ×2. A 1080p source can reach 4K.",
+      "q4": "What if a video stops loading?",
+      "a4": "Version 3.1.5 fixes a case where AniLens could interrupt the next video segment. It leaves the player’s fetch and XHR requests unchanged. If playback stops, switch off AniLens for that site and reload. Please report the site, browser version, mode and whether the problem follows a seek. Leave out private video links and tokens.",
+      "bug": "Report an issue",
+      "q5": "Can I support development?",
+      "a5": "All features are free. You can make a one-time contribution on Boosty. This opens a separate site and does not change your settings.",
+      "tip": "Support the developer",
+      "privacy": "Privacy policy",
+      "help": "Help",
+      "rights": "Frames from the original AniLens demo. All artwork belongs to its respective owners.",
+      "lang": "Switch language",
+      "method": "About the comparison"
     },
-    fate: {
-      before: 'assets/fate-anime4k-before.webp',
-      after: 'assets/fate-anime4k-after.webp',
-      origin: '54% 16%',
-      labelBefore: { en: 'ORIGINAL 1080p', ru: 'ОРИГИНАЛ 1080p' },
-      labelAfter: { en: 'ANILENS 3.0 • 4K ANIME4K', ru: 'ANILENS 3.0 • 4K ANIME4K' },
-      caption: {
-        en: 'Fate/stay night [UBW] (1080p source → 4K Anime4K WebGPU output at < 2 ms per frame). Restores thin ink outlines and fine eye highlights without plastic over-sharpening.',
-        ru: 'Fate/stay night [UBW] (исходник 1080p → 4K Anime4K на WebGPU быстрее 2 мс на кадр). Восстанавливает тонкие чёрные контуры и блики без пластикового перешарпа.'
-      }
-    },
-    yourname: {
-      before: 'assets/yourname-span2x-before.webp',
-      after: 'assets/yourname-span2x-after.webp',
-      origin: '50% 45%',
-      labelBefore: { en: 'ORIGINAL 540p', ru: 'ОРИГИНАЛ 540p' },
-      labelAfter: { en: 'ANILENS 3.0 • SPAN 2× AI', ru: 'ANILENS 3.0 • SPAN 2× AI' },
-      caption: {
-        en: 'Your Name / Kimi no Na wa (540p → 1080p real SPAN Modern Anime 2× WebGPU output). Removes streaming blur and mosquito noise while preserving painterly sky gradients.',
-        ru: 'Твоё имя / Kimi no Na wa (540p → 1080p реальный вывод SPAN Modern Anime 2× на WebGPU). Убирает мыло и артефакты битрейта, сохраняя мягкие градиенты неба.'
-      }
-    },
-    higu: {
-      before: 'assets/higu-gan4x-before.webp',
-      after: 'assets/higu-gan4x-after.webp',
-      origin: '52% 42%',
-      labelBefore: { en: 'ORIGINAL 360p', ru: 'ОРИГИНАЛ 360p' },
-      labelAfter: { en: 'ANILENS 3.0 • 4K GAN', ru: 'ANILENS 3.0 • 4K GAN' },
-      caption: {
-        en: 'Higurashi (heavy 360p SD source → 4K Cinema GAN Restore). Reconstructs clean anime lineart from severe low-bitrate SD compression.',
-        ru: 'Higurashi (тяжёлый исходник 360p SD → 4K Cinema GAN Restore). Восстанавливает чёткий лайн-арт даже из сильно сжатого SD-видео.'
-      }
+    "ru": {
+      "siteTitle": "AniLens SR ×2 · Нейросеть для апскейла аниме в Chrome",
+      "skip": "Перейти к сравнению",
+      "nav": "Навигация",
+      "demo": "Сравнение",
+      "about": "Как включить",
+      "speed": "Скорость",
+      "faq": "Вопросы",
+      "chrome": "Установить",
+      "brand": "ANILENS SR ×2",
+      "claim1": "Больше деталей",
+      "claim2": "в каждом кадре.",
+      "lead": "Наша нейросеть делает чётче контуры, пряди волос и черты лица. Обработка идёт на видеокарте прямо во время просмотра.",
+      "free": "Бесплатно",
+      "local": "Локально",
+      "data": "Видео остаётся на устройстве",
+      "cta": "Добавить в Chrome",
+      "setup": "Как включить",
+      "release": "Для AniLens SR нужна версия 3.1.5. Если в магазине ещё указана 3.0.1, обновление пока недоступно.",
+      "bar": "Сравнение оригинала с AniLens SR",
+      "before": "Оригинал",
+      "after": "AniLens SR ×2",
+      "zoom": "Весь кадр",
+      "detail": "Увеличить",
+      "loading": "Загружаем кадр…",
+      "retry": "Повторить",
+      "failed": "Кадр недоступен",
+      "scene": "Выбрать сцену",
+      "fate": "Судьба. Ночь схватки",
+      "violet": "Вайолет Эвергарден",
+      "higu": "Когда плачут цикады",
+      "yourname": "Твоё имя",
+      "power": "Сила",
+      "drag": "Двигайте границу",
+      "readout": "оригинала видно",
+      "setupKicker": "В вашем плеере",
+      "how": "Подберите чёткость для видео.",
+      "howText": "Расширение запоминает выбор для каждого сайта. Если у вас сохранён другой режим, нажмите «Попробовать AniLens SR ×2».",
+      "step1": "Включите AniLens на сайте",
+      "ex1": "Запустите видео и откройте расширение. Выберите AniLens SR ×2 и профиль «Качество».",
+      "step2": "Начните с 65%",
+      "ex2": "На размытом видео попробуйте 82%. Если тонкие линии стали слишком толстыми, снизьте интенсивность.",
+      "step3": "Поставьте на паузу и сравните",
+      "ex3": "Отключите плавность видео и откройте «Детали». Проведите границей по линии или глазу. Чтобы увидеть весь исходный кадр, зажмите кнопку сравнения.",
+      "key": "Включить или выключить на сайте",
+      "panel": "Панель AniLens с профилем «Качество» и интенсивностью 82%",
+      "proof": "Исходное разрешение",
+      "scaleTitle": "На входе весь кадр.",
+      "scaleBody": "Модель получает каждый видимый пиксель после декодирования, даже когда плеер маленький. Она удваивает ширину и высоту кадра, а затем подгоняет результат под экран. Повторного сжатия видео перед обработкой нет.",
+      "source": "На входе",
+      "output": "После SR",
+      "quality": "Качество при 24 кадрах/с",
+      "speedText": "На нашем ПК с RTX 5060 Ti все тестовые кадры при 24 кадрах/с уложились в отведённое время. Для 60 кадров/с попробуйте «Баланс» или разрешите автоматически снижать качество в разделе «Дополнительно».",
+      "benchmark": "Как мы измеряли",
+      "benchNote": "Проверяли в Chromium на тестовой сборке 3.1.4 при силе 82%. В 3.1.5 код и веса AniLens SR остались теми же. В сериях с фиксированным разрешением при 24 кадрах/с «Качество» обработало 17 280 кадров из 17 280 на 720p и 14 400 из 14 400 на 1080p, со стабилизацией и без неё. На 1080p60 с фиксированным «Качеством» обработано 68,19% кадров, с автоматической подстройкой — 99,15%, в срок обработано 97,59% всех ожидаемых кадров. Скорость зависит от видеокарты, браузера, плеера и видео.",
+      "more": "Другие режимы",
+      "also": "Для разных источников можно выбрать Anime4K, SPAN или Real-ESRGAN. Для плавности движения есть смешивание кадров и RIFE.",
+      "qa": "Вопросы об AniLens",
+      "q1": "Куда отправляется моё видео?",
+      "a1": "Обработка идёт на вашем устройстве. Веса модели входят в расширение. AniLens не загружает на сервер кадры, звук и диагностику. Браузер по-прежнему обращается к сайту и его видеосерверам.",
+      "q2": "Что показано в сравнении?",
+      "a2": "Мы взяли четыре изображения 1280 × 720 из прежней демонстрации AniLens и обработали их в режиме «Качество» через WebGPU в 3.1.5. Исходник и результат 2560 × 1440 показаны в одном масштабе. Ползунок открывает две заранее подготовленные картинки. На видео результат и скорость зависят в том числе от движения.",
+      "q3": "Какие видео поддерживаются?",
+      "a3": "Нужен Chrome 116 или новее с WebGPU и обычное SDR-видео. Защищённые трансляции, некоторые встроенные плееры и ограничения сайта могут помешать обработке. При 720p AniLens SR ×2 выдаёт до 1440p, при 1080p — до 4K.",
+      "q4": "Что делать, если видео перестало загружаться?",
+      "a4": "В 3.1.5 исправили ошибку, из-за которой могла прерываться загрузка следующего фрагмента видео. Расширение больше не меняет запросы плеера через fetch и XHR. Если видео остановилось, выключите AniLens на этом сайте и обновите страницу. Пришлите нам название сайта, версию браузера, режим и уточните, была ли перемотка. Закрытые ссылки и токены присылать не нужно.",
+      "bug": "Сообщить об ошибке",
+      "q5": "Можно поддержать разработку?",
+      "a5": "Все функции бесплатны. По желанию можно разово поддержать разработку через Boosty. Ссылка откроется в новой вкладке, настройки расширения останутся прежними.",
+      "tip": "Поддержать автора",
+      "privacy": "Конфиденциальность",
+      "help": "Помощь",
+      "rights": "Кадры из прежней демонстрации AniLens. Права на изображения принадлежат их владельцам.",
+      "lang": "Выбрать язык",
+      "method": "Как сделано сравнение"
     }
   };
+  const scenes = new Map([["fate","fate-anime4k",0.48,0.12,5.1],["violet","violet-span2x",0.66,0.47,3.55],["higu","higu-gan4x",0.36,0.174,4.35],["yourname","yourname-span2x",0.725,0.564,3.3]].map(([key, file, x, y, zoom]) => [key, { file, x, y, zoom }]));
+  const $ = sel => document.querySelector(sel);
+  const all = sel => [...document.querySelectorAll(sel)];
+  const view = $('.viewer'), split = $('#divider'), wait = $('.wait');
+  const src = $('#original'), out = $('#upscaled');
+  const params = new URLSearchParams(location.search);
+  let locale = ['ru', 'en'].includes(params.get('lang')) ? params.get('lang') :
+    navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
+  let scene = 'fate', level = 82, full = false, token = 0, failed = false;
 
-  const I18N = {
-    en: {
-      navCompare: 'Compare', navEngines: 'Engines', navBenchmarks: 'Benchmarks', navVersus: 'vs Competitors', navPrivacy: 'Privacy', navFaq: 'FAQ',
-      ctaInstallShort: 'Add to Chrome', heroEyebrow: 'WebGPU Native • Zero Cloud • 100% Free & Local',
-      heroTitle: 'Real-Time <span class="grad-text">4K AI Upscaling</span> for Anime in Your Browser',
-      heroSub: 'Turn blurry 360p–720p anime streams into sharp 4K video at up to 60 FPS — powered by SPAN 2× ONNX AI, AMD FSR 1.0, Anime4K, GAN 4×, and RIFE v4 running exclusively on your GPU.',
-      ctaInstallHero: 'Add to Chrome — Free', ctaDemo: 'Try Live Comparison ↓',
-      compareNextTitle: 'Try it on a video in Chrome',
-      compareNextHint: 'Play a video on a supported site, open AniLens and turn on “Enable on this site”. Press and hold the preview button to see the original.',
-      getHelp: 'Support',
-      trustModes: 'GPU & AI modes', trustShader: 'spatial shaders', trustCloud: 'cloud uploads / trackers', trustBrowsers: 'Chrome 116+ • Edge • Brave • Yandex • Opera',
-      compareKicker: 'REAL ANIME FRAMES — ZERO AI PLACEHOLDER ART', compareTitle: 'Drag to See the Real Difference',
-      compareDesc: 'Compare native compressed streams against real AniLens 3.0 WebGPU outputs. Switch scenes or enable 2× Detail Zoom to inspect ink lines and compression cleanup pixel-by-pixel.',
-      toolZoom: '2× Detail Zoom', toolSweep: 'Auto-Sweep', sliderHint: 'Drag • Touch • ← / →',
-      enginesKicker: '4-TIER WEBGPU ARCHITECTURE', enginesTitle: 'One Extension. Every Modern Upscaling Engine.',
-      enginesDesc: 'Pick ultra-fast spatial shaders for laptops and integrated graphics, classic Anime4K & GAN restoration for daily watching, or native WebGPU ONNX neural networks for maximum clarity.',
-      engAiTitle: 'SPAN 2× & Real-ESRGAN Compact 4×',
-      engAiDesc: 'NTIRE 2024 SPAN Modern Anime 2× (MIT) and Real-ESRGAN Compact 4× (BSD-3) execute natively on WebGPU inside a dedicated worker with full-RGB motion-gated fusion so fast pans never ghost.',
-      engAiLi1: 'SPAN Modern Anime 2× — 71 ms median (11.2 AI FPS)', engAiLi2: 'Real-ESRGAN Compact 4× — heavy 360p/480p recovery', engAiLi3: 'Zero external CDN downloads — models bundled locally',
-      engSpatialTitle: 'AMD FSR 1.0 & ArtFidelity',
-      engSpatialDesc: 'WGSL implementations tuned for compressed video streams. Clean directional edge reconstruction and contrast-adaptive sharpening with zero H.264 banding worms or double-edge ringing.',
-      engSpatialLi1: 'AMD FSR 1.0 (EASU + RCAS) — anime, 3D & live-action', engSpatialLi2: 'ArtFidelity (Soft CNN 2× + RCAS) — Blu-ray & 1080p', engSpatialLi3: '1.1–1.8 ms GPU cost — smooth even on integrated GPUs',
-      engA4kTitle: 'Complete Anime4K & Neural Suite',
-      engA4kDesc: 'Every classic Anime4K mode (Fast A, Balanced B, Quality C, HQ Soft AA, HQ Sharp BB, Compression Repair CA) plus Neural ×2, CNN Restore ×2, GAN ×3, and Cinema GAN ×4.',
-      engA4kLi1: 'Adjustable Strength slider (0–100%) with live preview', engA4kLi2: 'Output caps up to native 4K (2160p) + HiDPI scaling', engA4kLi3: 'Per-site saved profiles & Hold-to-Compare button',
-      engMotionTitle: 'RIFE v4 60 FPS & Auto CORS Unlock',
-      engMotionDesc: 'Interpolate 24 FPS anime up to 60 FPS with RIFE v4 AI or lightweight Frame Blend. Works across HTML5, Shadow DOM, and nested iframe players with session-scoped automatic CORS unlock.',
-      engMotionLi1: 'Zero layout shift when toggling or entering fullscreen', engMotionLi2: 'Handles 302 CDN redirects without reloading the tab', engMotionLi3: 'Optional audio sync delay for frame-interpolated streams',
-      benchKicker: 'MEASURED IN REAL CHROME WEBGPU', benchTitle: 'Real Numbers, Not Marketing Claims',
-      benchDesc: 'Benchmarked in headless Playwright Chrome on real NVIDIA WebGPU hardware using a standardized 720p anime fixture (Sobel edge sharpness gain & median frame time).',
-      benchSharpTitle: 'Sobel Edge Sharpness Gain (Higher = Crisper Lineart)',
-      statWinKicker: 'V3.0 WEBGPU OPTIMIZATION', statWinTitle: 'Faster ONNX AI Inference on WebGPU',
-      statWinCopy: 'By patching symbolic output tensor dimensions in our ONNX graphs and adding GPU pre-resize + buffer reuse, SPAN 2× dropped from 8,600 ms (silent WASM fallback) to <strong>71 ms median</strong> natively on WebGPU.',
-      miniSpatial: 'FSR 1.0 / ArtFidelity / Anime4K GPU time', miniSize: 'Total zipped extension (all AI models bundled)', miniTests: 'Automated Jest + Playwright E2E checks',
-      vsKicker: 'FEATURE MATRIX', vsTitle: 'How AniLens 3.0 Stacks Up', vsDesc: 'Built on modern WebGPU instead of legacy WebGL wrappers.',
-      colFeature: 'Capability', rowOnnx: 'Native WebGPU ONNX AI (SPAN 2× / Real-ESRGAN 4×)', rowFsr: 'AMD FSR 1.0 (EASU + RCAS) & ArtFidelity Shaders',
-      rowA4k: 'Complete Anime4K + Neural/GAN 4× WebGPU Suite', rowRife: 'RIFE v4 60 FPS AI Frame Interpolation',
-      rowCors: 'Automatic Session-Scoped CORS Unlock (Iframe / CDN)', rowPrivacy: '100% Local GPU — Zero Cloud, Zero Telemetry, Free',
-      valModes: '✓ 12 modes', valAuto: '✓ Auto', valFree: '✓ Free',
-      uiTag: 'DESIGNED FOR DAILY WATCHING', uiTitle: 'Clean Popup, Live Telemetry & Instant Hold-to-Compare',
-      uiDesc: 'Switch presets in one click, hold the comparison button to inspect the untouched source instantaneously, toggle with <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>, and keep separate saved profiles for every streaming site.',
-      privTag: '100% LOCAL & PRIVATE BY DESIGN', privTitle: 'Your Video Never Leaves Your Graphics Card',
-      privDesc: 'Every WGSL shader, ONNX AI model, and WASM runtime is packaged locally inside the extension. Zero external APIs, zero analytics, zero browsing-history tracking, and strict respect for DRM.',
-      privLink: 'Read Full Privacy Policy →', faqTitle: 'Common Questions',
-      faq1Q: 'Which browsers and GPUs are supported?',
-      faq1A: 'AniLens 3.0 works on Google Chrome 116+ and any Chromium browser with WebGPU enabled (Microsoft Edge, Brave, Opera, Vivaldi, Yandex Browser). AMD FSR 1.0 and Anime4K Fast/Balanced run smoothly on integrated GPUs; a dedicated GPU is recommended for SPAN 2× AI, Real-ESRGAN 4×, and RIFE 60 FPS.',
-      faq2Q: 'Why does AniLens work on sites where other upscalers show a CORS error?',
-      faq2A: 'Many anime sites host video files on separate cross-origin CDNs behind 302 redirects, which taints WebGPU canvas access. AniLens uses session-scoped declarativeNetRequest rules tied strictly to the active tab and requested media host to unlock GPU pixel reads safely without reloading the page.',
-      faq3Q: 'Does AniLens work on Netflix or DRM-protected streams?',
-      faq3A: 'No. AniLens never attempts to bypass DRM. Hardware-protected DRM video streams are safely detected and left untouched. It works on standard HTML5, Shadow DOM, and iframe video players.',
-      faq4Q: 'Which upscaling mode should I choose?',
-      faq4A: 'Start with <strong>Anime4K Quality</strong> (default, &lt; 2 ms GPU) for balanced crispness on any GPU. Switch to <strong>SPAN Modern Anime 2× (AI)</strong> for maximum lineart sharpness on blurry 480p–720p streams with a dedicated GPU, or <strong>AMD FSR 1.0</strong> / <strong>ArtFidelity</strong> for clean 1080p Blu-ray rips and non-anime video.',
-      faq5Q: 'Is AniLens really free and private?',
-      faq5A: 'Yes. There are no subscriptions, no accounts, no cloud servers, and zero telemetry. Every byte of video processing happens locally on your machine\'s GPU.',
-      finalTitle: 'Ready to Watch Anime in Real 4K?', finalSub: 'Install AniLens 3.0 in one click from the Chrome Web Store. Free forever, 100% local on WebGPU.',
-      ctaGithub: 'View on GitHub', footerPrivacy: 'Privacy Policy'
-    },
-    ru: {
-      navCompare: 'Сравнение', navEngines: 'Движки', navBenchmarks: 'Бенчмарки', navVersus: 'vs Конкуренты', navPrivacy: 'Приватность', navFaq: 'FAQ',
-      ctaInstallShort: 'Установить', heroEyebrow: 'Нативный WebGPU • Без облака • 100% Бесплатно',
-      heroTitle: 'AI-апскейл аниме до <span class="grad-text">4K в реальном времени</span> прямо в браузере',
-      heroSub: 'Превращает размытые потоки 360p–720p в чёткое 4K-видео до 60 FPS — нейросети SPAN 2× ONNX AI, AMD FSR 1.0, Anime4K, GAN 4× и RIFE v4 работают исключительно на вашей видеокарте.',
-      ctaInstallHero: 'Установить в Chrome — Бесплатно', ctaDemo: 'Сравнить До / После ↓',
-      compareNextTitle: 'Попробуйте на своём видео в Chrome',
-      compareNextHint: 'Запустите видео на совместимом сайте, откройте AniLens и включите «Enable on this site». Для сравнения зажмите «Hold to preview original».',
-      getHelp: 'Поддержка',
-      trustModes: 'режимов GPU и AI', trustShader: 'шейдеры на кадр', trustCloud: 'облака и трекеров', trustBrowsers: 'Chrome 116+ • Яндекс • Edge • Brave • Opera',
-      compareKicker: 'РЕАЛЬНЫЕ КАДРЫ АНИМЕ — НОЛЬ ИИ-КАРТИНОК', compareTitle: 'Потяните ползунок и оцените разницу',
-      compareDesc: 'Сравните исходный сжатый стрим с реальным выводом AniLens 3.0 на WebGPU. Переключайте сцены и включайте 2× Зум, чтобы рассмотреть контуры и удаление артефактов сжатия.',
-      toolZoom: '2× Детальный зум', toolSweep: 'Авто-проход', sliderHint: 'Тяните • Тач • ← / →',
-      enginesKicker: '4-УРОВНЕВАЯ АРХИТЕКТУРА WEBGPU', enginesTitle: 'Одно расширение. Все современные алгоритмы апскейла.',
-      enginesDesc: 'Лёгкие пространственные шейдеры для ноутбуков и встроенной графики, полный набор Anime4K и GAN на каждый день или нативные ONNX-нейросети на WebGPU для максимальной чёткости.',
-      engAiTitle: 'SPAN 2× и Real-ESRGAN Compact 4×',
-      engAiDesc: 'Нейросети SPAN Modern Anime 2× (MIT) и Real-ESRGAN Compact 4× (BSD-3) работают нативно на WebGPU в отдельном воркере с полноцветным RGB-слиянием по движению — без шлейфов и двоения.',
-      engAiLi1: 'SPAN Modern Anime 2× — 71 мс медиана (11.2 AI FPS)', engAiLi2: 'Real-ESRGAN Compact 4× — восстановление тяжёлого 360p/480p', engAiLi3: 'Все модели вшиты локально — ноль загрузок с CDN',
-      engSpatialTitle: 'AMD FSR 1.0 и ArtFidelity',
-      engSpatialDesc: 'Современные WGSL-шейдеры, настроенные под видеопотоки. Направленное восстановление граней и адаптивная резкость без артефактов H.264 и двойных ореолов.',
-      engSpatialLi1: 'AMD FSR 1.0 (EASU + RCAS) — аниме, 3D и обычное видео', engSpatialLi2: 'ArtFidelity (Soft CNN 2× + RCAS) — для чистого 1080p / Blu-ray', engSpatialLi3: '1.1–1.8 мс на GPU — плавно работает даже на встройке',
-      engA4kTitle: 'Полный набор Anime4K и Neural GAN',
-      engA4kDesc: 'Все 6 классических режимов Anime4K (Fast A, Balanced B, Quality C, HQ Soft AA, HQ Sharp BB, Compression Repair CA), а также Neural ×2, CNN Restore ×2, GAN ×3 и Cinema GAN ×4.',
-      engA4kLi1: 'Регулировка силы обработки (0–100%) в реальном времени', engA4kLi2: 'Ограничение высоты вывода до 4K (2160p) + HiDPI', engA4kLi3: 'Отдельные профили для каждого сайта и кнопка сравнения',
-      engMotionTitle: 'RIFE v4 60 FPS и авто-разблокировка CORS',
-      engMotionDesc: 'Интерполяция 24 FPS аниме до 60 FPS с RIFE v4 AI или лёгким Frame Blend. Работает в HTML5, Shadow DOM и iframe-плеерах с автоматической сессионной разблокировкой CORS.',
-      engMotionLi1: 'Ноль скачков верстки при включении и в полном экране', engMotionLi2: 'Обрабатывает 302-редиректы CDN без перезагрузки вкладки', engMotionLi3: 'Настраиваемая синхронизация звука для 60 FPS',
-      benchKicker: 'ЗАМЕРЫ В РЕАЛЬНОМ CHROME WEBGPU', benchTitle: 'Реальные цифры вместо маркетинга',
-      benchDesc: 'Замерено в автоматическом стенде Playwright Chrome на реальной видеокарте NVIDIA WebGPU (прирост резкости контуров Sobel и медианное время кадра на 720p-аниме).',
-      benchSharpTitle: 'Прирост резкости контуров Sobel (выше = чётче лайн-арт)',
-      statWinKicker: 'ОПТИМИЗАЦИЯ WEBGPU В V3.0', statWinTitle: 'Ускорение ONNX AI-инференса на WebGPU',
-      statWinCopy: 'Патч символьных размерностей выхода ONNX-графов, GPU pre-resize и переиспользование буферов ускорили SPAN 2× с 8 600 мс (скрытый откат на WASM) до <strong>71 мс медианы</strong> нативно на WebGPU.',
-      miniSpatial: 'Время FSR 1.0 / ArtFidelity / Anime4K на GPU', miniSize: 'Размер архива расширения (со всеми AI-моделями)', miniTests: 'Автотестов Jest + Playwright E2E',
-      vsKicker: 'СРАВНЕНИЕ ВОЗМОЖНОСТЕЙ', vsTitle: 'Чем AniLens 3.0 обходит аналоги', vsDesc: 'Работает на современном WebGPU вместо устаревших WebGL-обёрток.',
-      colFeature: 'Функция', rowOnnx: 'Нативный WebGPU ONNX AI (SPAN 2× / Real-ESRGAN 4×)', rowFsr: 'Шейдеры AMD FSR 1.0 (EASU + RCAS) и ArtFidelity',
-      rowA4k: 'Полный набор Anime4K + Neural/GAN 4× на WebGPU', rowRife: 'Нейросетевая интерполяция RIFE v4 до 60 FPS',
-      rowCors: 'Автоматическая разблокировка CORS (iframe / CDN)', rowPrivacy: '100% локально на GPU — без облака, трекинга и подписок',
-      valModes: '✓ 12 режимов', valAuto: '✓ Авто', valFree: '✓ Бесплатно',
-      uiTag: 'УДОБНО НА КАЖДЫЙ ДЕНЬ', uiTitle: 'Чистый интерфейс, живая телеметрия и мгновенное сравнение',
-      uiDesc: 'Переключайте режимы в один клик, зажимайте кнопку сравнения с оригиналом, включайте обработку клавишами <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> — настройки сохраняются отдельно для каждого сайта.',
-      privTag: '100% ЛОКАЛЬНО И ПРИВАТНО', privTitle: 'Видео никогда не покидает вашу видеокарту',
-      privDesc: 'Все WGSL-шейдеры, ONNX-модели и WASM упакованы внутри самого расширения. Ноль внешних API, ноль аналитики, ноль сбора истории просмотров и полное уважение к DRM.',
-      privLink: 'Читать политику конфиденциальности →', faqTitle: 'Частые вопросы',
-      faq1Q: 'Какие браузеры и видеокарты поддерживаются?',
-      faq1A: 'AniLens 3.0 работает в Google Chrome 116+ и любом Chromium-браузере с WebGPU (Яндекс Браузер, Microsoft Edge, Brave, Opera, Vivaldi). AMD FSR 1.0 и Anime4K Fast/Balanced плавно идут даже на встройке; для SPAN 2× AI, Real-ESRGAN 4× и RIFE 60 FPS рекомендуется дискретная видеокарта.',
-      faq2Q: 'Почему AniLens работает на сайтах, где другие расширения выдают ошибку CORS?',
-      faq2A: 'Многие аниме-сайты отдают видео с отдельных CDN через 302-редиректы, из-за чего браузер блокирует чтение кадров в WebGPU. AniLens использует сессионные правила declarativeNetRequest строго для активной вкладки и конкретного медиа-хоста — без перезагрузки страницы.',
-      faq3Q: 'Работает ли расширение на Netflix или DRM-потоках?',
-      faq3A: 'Нет. AniLens принципиально не обходит DRM. Потоки с аппаратной DRM-защитой корректно определяются и не изменяются. Расширение работает на обычных HTML5, Shadow DOM и iframe-плеерах.',
-      faq4Q: 'Какой режим лучше выбрать?',
-      faq4A: 'Начните с <strong>Anime4K Quality</strong> (по умолчанию, &lt; 2 мс на GPU) — хороший баланс для любой карты. На дискретной видеокарте попробуйте <strong>SPAN Modern Anime 2× (AI)</strong> для 480p–720p, а для чистого 1080p или обычного видео — <strong>AMD FSR 1.0</strong> или <strong>ArtFidelity</strong>.',
-      faq5Q: 'Это действительно бесплатно и без скрытого сбора данных?',
-      faq5A: 'Да. Никаких подписок, аккаунтов, облачных серверов и телеметрии. Каждый кадр обрабатывается исключительно локально на вашей видеокарте.',
-      finalTitle: 'Готовы смотреть аниме в 4K?', finalSub: 'Установите AniLens 3.0 в один клик из Chrome Web Store. Бесплатно навсегда, 100% локально на WebGPU.',
-      ctaGithub: 'Открыть на GitHub', footerPrivacy: 'Политика конфиденциальности'
+  function layout() {
+    const {x, y, zoom} = scenes.get(scene);
+    const w = view.clientWidth, h = view.clientHeight;
+    const width = Math.round(full ? Math.min(w, h * 16 / 9) : Math.max(w, h * 16 / 9) * zoom);
+    const height = Math.round(width * 9 / 16);
+    const origin = (s, length, focus) => Math.round(full ? (s - length) / 2 :
+      Math.max(s - length, Math.min(0, s / 2 - focus * length)));
+    const vars = { iw: width, ih: height, ix: origin(w, width, x), iy: origin(h, height, y) };
+    for (const [k,v] of Object.entries(vars)) view.style.setProperty('--' + k, v + 'px');
+    view.dataset.view = full ? 'full' : 'detail';
+    $('.view').setAttribute('aria-pressed', String(full));
+    $('.view span').textContent = copy[locale][full ? 'detail' : 'zoom'];
+  }
+
+  function divide() {
+    view.style.setProperty('--split', split.value + '%');
+    split.setAttribute('aria-valuetext', split.value + '% ' + copy[locale].readout);
+    $('.left').classList.toggle('dim', Number(split.value) < 18);
+    $('.right').classList.toggle('dim', Number(split.value) > 82);
+  }
+
+  function status() {
+    $('.wait span').textContent = copy[locale][failed ? 'failed' : 'loading'];
+    $('.wait button').hidden = !failed;
+  }
+
+  function translate() {
+    const lang = copy[locale];
+    document.documentElement.lang = locale;
+    document.title = lang.siteTitle;
+    for (const el of all('[data-t]')) el.textContent = lang[el.dataset.t];
+    for (const el of all('[data-aria]')) el.setAttribute('aria-label', lang[el.dataset.aria]);
+    for (const btn of all('[data-lang]')) btn.setAttribute('aria-pressed', String(locale === btn.dataset.lang));
+    for (const btn of all('[data-scene]')) {
+      btn.title = lang[btn.dataset.scene];
+      btn.setAttribute('aria-label', btn.title);
     }
-  };
+    const panel = $('#panel');
+    panel.alt = lang.panel;
+    panel.src = 'assets/sr/popup-' + locale + '.png';
+    $('#scene-title').textContent = lang[scene];
+    status();
+    layout();
+    divide();
+  }
 
-  let currentLang = 'en';
-  let currentScene = 'violet';
-  let splitPct = 50;
-  let isDragging = false;
-  let sweepRaf = 0;
-  let sweepStart = 0;
+  function imageFor(slot, file) {
+    const existing = slot.querySelector('img');
+    if (!failed && existing.getAttribute('src') === file) return existing;
+    const img = new Image();
+    img.alt = '';
+    img.src = file;
+    return img;
+  }
 
-  const stage = document.getElementById('ba-stage');
-  const beforeClip = document.getElementById('ba-before-clip');
-  const divider = document.getElementById('ba-divider');
-  const beforeImg = document.getElementById('ba-before-img');
-  const afterImg = document.getElementById('ba-after-img');
-  const labelBefore = document.getElementById('ba-label-before');
-  const labelAfter = document.getElementById('ba-label-after');
-  const captionEl = document.getElementById('scene-caption');
-  const zoomBtn = document.getElementById('zoom-toggle');
-  const sweepBtn = document.getElementById('sweep-toggle');
+  async function show(nextScene, nextLevel) {
+    const current = ++token;
+    const before = imageFor(src, 'assets/' + scenes.get(nextScene).file + '-before.webp');
+    const after = imageFor(out, 'assets/sr/' + nextScene + '-sr' + nextLevel + '.webp');
+    view.setAttribute('aria-busy', 'true');
+    failed = false;
+    status();
+    wait.hidden = false;
+    for (const btn of all('[data-scene]')) btn.setAttribute('aria-pressed', String(nextScene === btn.dataset.scene));
+    for (const btn of all('[data-level]')) btn.setAttribute('aria-pressed', String(nextLevel === Number(btn.dataset.level)));
+    try {
+      await Promise.all([before.decode(), after.decode()]);
+      if (current !== token) return;
+      src.replaceChildren(before);
+      out.replaceChildren(after);
+      scene = nextScene;
+      level = nextLevel;
+      $('#scene-title').textContent = copy[locale][scene];
+      layout();
+      wait.hidden = true;
+    } catch {
+      if (current !== token) return;
+      failed = true;
+      status();
+    } finally {
+      if (current === token) view.setAttribute('aria-busy', 'false');
+    }
+  }
 
-  function setSplit(pct) {
-    splitPct = Math.max(0, Math.min(100, pct));
-    beforeClip.style.clipPath = `inset(0 ${100 - splitPct}% 0 0)`;
-    divider.style.left = `${splitPct}%`;
-    stage.setAttribute('aria-valuenow', String(Math.round(splitPct)));
-  }
-  function stopSweep() {
-    if (sweepRaf) { cancelAnimationFrame(sweepRaf); sweepRaf = 0; }
-    sweepBtn.classList.remove('is-active');
-    sweepBtn.setAttribute('aria-pressed', 'false');
-  }
-  function startSweep() {
-    stopSweep();
-    sweepBtn.classList.add('is-active');
-    sweepBtn.setAttribute('aria-pressed', 'true');
-    sweepStart = performance.now();
-    const tick = (now) => {
-      const t = (now - sweepStart) / 1000;
-      setSplit(50 + Math.sin(t * 1.15) * 40);
-      sweepRaf = requestAnimationFrame(tick);
-    };
-    sweepRaf = requestAnimationFrame(tick);
-  }
-  function applyScene(sceneId) {
-    const s = SCENES[sceneId];
-    if (!s) return;
-    currentScene = sceneId;
-    beforeImg.src = s.before;
-    afterImg.src = s.after;
-    stage.style.setProperty('--zoom-origin', s.origin);
-    labelBefore.textContent = s.labelBefore[currentLang];
-    labelAfter.textContent = s.labelAfter[currentLang];
-    captionEl.textContent = s.caption[currentLang];
-    document.querySelectorAll('.scene-tab').forEach((btn) => {
-      const active = btn.dataset.scene === sceneId;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-selected', String(active));
-    });
-  }
-  function applyLang(lang) {
-    const dict = I18N[lang] || I18N.en;
-    currentLang = lang in I18N ? lang : 'en';
-    document.documentElement.lang = currentLang;
-    document.querySelectorAll('[data-t]').forEach((el) => {
-      const key = el.getAttribute('data-t');
-      if (dict[key]) el.textContent = dict[key];
-    });
-    document.querySelectorAll('[data-t-html]').forEach((el) => {
-      const key = el.getAttribute('data-t-html');
-      if (dict[key]) el.innerHTML = dict[key];
-    });
-    ['statWinCopy', 'uiDesc', 'faq4A'].forEach((key) => {
-      const el = document.querySelector(`[data-t="${key}"]`);
-      if (el && dict[key]) el.innerHTML = dict[key];
-    });
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.dataset.lang === currentLang);
-    });
-    applyScene(currentScene);
-  }
-  function updateFromPointer(clientX) {
-    const rect = stage.getBoundingClientRect();
-    if (rect.width <= 0) return;
-    setSplit(((clientX - rect.left) / rect.width) * 100);
-  }
-  stage.addEventListener('pointerdown', (e) => { stopSweep(); isDragging = true; stage.setPointerCapture(e.pointerId); updateFromPointer(e.clientX); });
-  stage.addEventListener('pointermove', (e) => { if (isDragging) updateFromPointer(e.clientX); });
-  stage.addEventListener('pointerup', (e) => { if (!isDragging) return; isDragging = false; try { stage.releasePointerCapture(e.pointerId); } catch (_) {} });
-  stage.addEventListener('pointercancel', () => { isDragging = false; });
-  stage.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowLeft') { e.preventDefault(); stopSweep(); setSplit(splitPct - 4); }
-    else if (e.key === 'ArrowRight') { e.preventDefault(); stopSweep(); setSplit(splitPct + 4); }
+  const requestedScene = () => $('[data-scene][aria-pressed="true"]').dataset.scene;
+  const requestedLevel = () => Number($('[data-level][aria-pressed="true"]').dataset.level);
+  $('.wait button').addEventListener('click', () => show(requestedScene(), requestedLevel()));
+  for (const btn of all('[data-scene]')) btn.addEventListener('click', () => show(btn.dataset.scene, requestedLevel()));
+  for (const btn of all('[data-level]')) btn.addEventListener('click', () => show(requestedScene(), Number(btn.dataset.level)));
+  for (const btn of all('[data-lang]')) btn.addEventListener('click', () => {
+    locale = btn.dataset.lang;
+    const url = new URL(location.href);
+    url.searchParams.set('lang', locale);
+    history.replaceState(null, '', url.href);
+    translate();
   });
-  document.querySelectorAll('.scene-tab').forEach((btn) => btn.addEventListener('click', () => applyScene(btn.dataset.scene)));
-  zoomBtn.addEventListener('click', () => {
-    const zoomed = !stage.classList.contains('is-zoomed');
-    stage.classList.toggle('is-zoomed', zoomed);
-    zoomBtn.classList.toggle('is-active', zoomed);
-    zoomBtn.setAttribute('aria-pressed', String(zoomed));
-  });
-  sweepBtn.addEventListener('click', () => { if (sweepRaf) stopSweep(); else startSweep(); });
-  document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
-  const params = new URLSearchParams(window.location.search);
-  // Forward only known campaign labels. No visitor IDs, storage or analytics SDK.
+  split.addEventListener('input', divide);
+  split.addEventListener('dblclick', () => { split.value = '50'; divide(); });
+  $('.view').addEventListener('click', () => { full = !full; layout(); });
+  new ResizeObserver(layout).observe(view);
+  function openSection() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+  }
+  window.addEventListener('hashchange', openSection);
+  for (const a of all('a[href="#method"]')) a.addEventListener('click', () => { $('#method').open = true; });
+  // Only known campaign names go into the store link. No visitor IDs.
   const channels = new Map([
     ['reddit', 'community'], ['dtf', 'community'], ['habr', 'article'],
     ['youtube', 'video'], ['telegram', 'social'], ['github', 'referral']
   ]);
   const incoming = params.get('utm_source');
   const source = channels.has(incoming) ? incoming : 'anilens_site';
-  document.querySelectorAll('a[href^="https://chromewebstore.google.com/detail/"]').forEach(link => {
+  for (const link of all('a[href^="https://chromewebstore.google.com/detail/"]')) {
     const url = new URL(link.href);
     url.searchParams.set('utm_source', source);
     url.searchParams.set('utm_medium', channels.get(source) || 'referral');
-    url.searchParams.set('utm_campaign', 'anilens_compare_v1');
+    url.searchParams.set('utm_campaign', 'anilens_sr_315');
     link.href = url.href;
-  });
-  const urlLang = params.get('lang');
-  const autoLang = urlLang === 'ru' || urlLang === 'en' ? urlLang : (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
-  setSplit(50);
-  applyLang(autoLang);
+  }
+  translate();
+  openSection();
+  show(scene, level);
 })();

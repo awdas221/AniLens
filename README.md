@@ -1,34 +1,41 @@
-# AniLens 3.0 — Local WebGPU Anime & Video Upscaler
+# AniLens SR ×2
 
-AniLens is a Chromium extension that upscales anime and browser video in real time on your own GPU using WebGPU.
+**Our AI upscaler for anime in Chrome.** AniLens processes the full decoded frame on your GPU as you watch. The model doubles each dimension, so 720p can become 1440p and 1080p can reach 4K. Try the same scene at three strengths and check the fine lines for yourself.
 
-- **Interactive Before / After Demo (real anime frames):** https://awdas221.github.io/AniLens/
-- **Chrome Web Store:** https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm
-- **Privacy Policy:** [PRIVACY.md](./PRIVACY.md)
+[Compare four scenes](https://awdas221.github.io/AniLens/?lang=en#compare) · [Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm?utm_source=github&utm_medium=readme&utm_campaign=anilens_sr_315) · [По-русски](https://awdas221.github.io/AniLens/?lang=ru#compare)
 
-![AniLens 3.0](./docs/assets/og-banner.jpg)
+[![AniLens SR ×2 upscaling demo](./docs/assets/og-banner.jpg)](https://awdas221.github.io/AniLens/#compare)
 
-## What is inside v3.0
+## Try it on your video
 
-- **Local ONNX WebGPU AI** (recommended for dedicated GPUs):
-  - `SPAN Modern Anime 2x` (`2x_ModernSpanimationV1`, MIT) — ~71 ms median on desktop NVIDIA WebGPU, motion-gated RGB blending so fast pans don't ghost.
-  - `Real-ESRGAN Compact 4x` (`realesr-animevideov3`, BSD-3) — heavy restoration for low-bitrate 360p/480p video.
-- **Fast WGSL Spatial Shaders (< 2 ms, runs fine on integrated graphics):**
-  - `AMD FSR 1.0 (EASU + RCAS)` tuned with a noise floor for compressed H.264 streams (works well on live-action and 3D too).
-  - `ArtFidelity` (Soft CNN 2x + 1px RCAS) for clean 1080p sources without over-sharpening.
-- **Full Anime4K & Neural Suite:** 6 Anime4K presets (`A`, `B`, `C`, `AA`, `BB`, `CA`), `Neural x2`, `CNN Restore x2`, `GAN x3`, and `Cinema GAN x4`.
-- **Frame Interpolation:** `RIFE v4` and lightweight `Frame Blend` up to 60 FPS with optional audio delay.
-- **Player & CORS Handling:** Detects HTML5, Shadow DOM, and nested iframe players. Uses tab-scoped `declarativeNetRequestWithHostAccess` rules for cross-origin CDN redirects without reloading the whole page.
-- **Local & Private:** All models, shaders, and WASM are bundled inside the extension. No cloud uploads, no analytics, and DRM streams are never bypassed.
+1. Play a video, open AniLens and enable it for that site. You can also use **Alt+Shift+A**.
+2. Select **AniLens SR ×2** and **Quality**. Sites you have already configured keep their previous settings. New profiles start with our model at **65%**.
+3. Hold the original preview button. For a closer look, pause playback, leave frame smoothing off and open **Details**. Pick an area and move the divider across a strand of hair or an eyelash.
 
-## Benchmarks (Playwright Chrome, NVIDIA WebGPU, 720p anime fixture)
+| What you see | What to try |
+| --- | --- |
+| Clean, thin outlines | Start at 65%. Lower the strength if edges look harsh. |
+| A soft picture | Try 82%. Check moving lines before going up to 100%. |
+| Fine details shimmer | In Advanced, enable flicker reduction and check a slow pan. |
+| Playback falls behind | Try Balanced or Performance, or allow automatic quality reduction in Advanced. |
 
-| Mode | Median GPU Time | Sobel Sharpness Gain |
-| --- | --- | --- |
-| SPAN Modern Anime 2x (ONNX AI) | 71 ms (11.2 AI FPS) | 1.765x |
-| Anime4K HQ Sharp (BB) | 1.1–1.8 ms | 1.595x |
-| Cinema GAN Restore x4 | 1.1–1.8 ms | 1.580x |
-| Anime4K Quality (C, default) | 1.1–1.8 ms | 1.482x |
-| Real-ESRGAN Compact 4x (ONNX AI) | 245–294 ms | 1.299x |
-| ArtFidelity (Soft CNN 2x + RCAS) | 1.1–1.8 ms | 1.158x |
-| AMD FSR 1.0 (EASU + RCAS) | 1.1–1.8 ms | 1.119x |
+## What's new in 3.1.5
+
+- AniLens SR ×2 adds an on-device neural upscaler and a close-up comparison tool.
+- Fixed a streaming issue that could prevent the next segment from loading. Direct media retries now leave player fetch and XHR requests alone. Seeking through redirects and switching episodes on the same player have also been improved.
+- Dropdowns close in the correct direction and give up focus when dismissed. Keyboard navigation and reduced motion are supported.
+- The popup and listing are available in English, Russian, French, German, Spanish, Brazilian Portuguese, Japanese and Turkish.
+
+Check your installed version on the Chrome extensions page. AniLens SR requires 3.1.5 or later.
+
+## Compatibility and privacy
+
+Chrome 116 or later and a working WebGPU adapter are required. The source, player size, hardware and output limits affect what you see. DRM-protected streams and some embedded players are unavailable. [Read the performance notes](https://awdas221.github.io/AniLens/#benchmarks).
+
+The extension bundles its models. It processes frames locally and keeps preferences on your device. It does not send your video to the developer. [Read the privacy policy](./PRIVACY.md).
+
+## Help and support
+
+[Report a problem](https://github.com/awdas221/AniLens/issues) with the site name, browser, extension version, GPU and steps to reproduce it. Please leave out private playback links and account information.
+
+All features are free. [An optional one-time tip on Boosty](https://boosty.to/awdas/donate) helps fund model training and testing on more players.
