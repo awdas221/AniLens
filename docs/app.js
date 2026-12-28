@@ -65,8 +65,8 @@
       "a4": "Version 3.1.5 fixes a case where AniLens could interrupt the next video segment. It leaves the player’s fetch and XHR requests unchanged. If playback stops, switch off AniLens for that site and reload. Please report the site, browser version, mode and whether the problem follows a seek. Leave out private video links and tokens.",
       "bug": "Report an issue",
       "q5": "Can I support development?",
-      "a5": "All features are free. You can make a one-time contribution on Boosty. This opens a separate site and does not change your settings.",
-      "tip": "Support the developer",
+      "a5": "Every feature is free. You can leave a one-time tip or support AniLens monthly on Boosty. Contributions help fund a workstation with an RTX 5090 for training AniLens SR and testing fine lines in motion.",
+      "tip": "Give once",
       "privacy": "Privacy policy",
       "help": "Help",
       "rights": "Frame excerpts from Girls Band Cry, Solo Leveling and Haikyu!! belong to their respective owners.",
@@ -86,7 +86,8 @@
       "setupHelp": "Illustrated setup guide",
       "measureLink": "Compare 24 and 60 fps",
       "playbackReport": "Report a playback problem",
-      "updateTitle": "What's new in 3.1.5"
+      "updateTitle": "What's new in 3.1.5",
+      "supportMonthly": "Support monthly on Boosty"
     },
     "ru": {
       "siteTitle": "AniLens SR ×2 · Нейросеть для апскейла аниме в Chrome",
@@ -152,8 +153,8 @@
       "a4": "В 3.1.5 исправили ошибку, из-за которой могла прерываться загрузка следующего фрагмента видео. Расширение больше не меняет запросы плеера через fetch и XHR. Если видео остановилось, выключите AniLens на этом сайте и обновите страницу. Пришлите нам название сайта, версию браузера, режим и уточните, была ли перемотка. Закрытые ссылки и токены присылать не нужно.",
       "bug": "Сообщить об ошибке",
       "q5": "Можно поддержать разработку?",
-      "a5": "Все функции бесплатны. По желанию можно разово поддержать разработку через Boosty. Ссылка откроется в новой вкладке, настройки расширения останутся прежними.",
-      "tip": "Поддержать автора",
+      "a5": "Все функции бесплатны. На Boosty можно помочь разовым донатом или ежемесячной подпиской. Собираем на рабочую станцию с RTX 5090 для обучения AniLens SR и проверки тонких линий в движении.",
+      "tip": "Поддержать разово",
       "privacy": "Конфиденциальность",
       "help": "Помощь",
       "rights": "В сравнении использованы фрагменты Girls Band Cry, Solo Leveling и Haikyu!! Права на изображения принадлежат их владельцам.",
@@ -173,7 +174,8 @@
       "setupHelp": "Инструкция со скриншотами",
       "measureLink": "Сравнить 24 и 60 кадров/с",
       "playbackReport": "Сообщить о проблеме с видео",
-      "updateTitle": "Что нового в 3.1.5"
+      "updateTitle": "Что нового в 3.1.5",
+      "supportMonthly": "Подписка на Boosty · 299 ₽ в месяц"
     }
   };
   const scenes = new Map([["lashes",[1321,920],0.45,0.429,1.34],["neon",[1200,675],0.446,0.435,1.45],["iris",[1798,1079],0.438,0.447,1.24],["sunset",[1085,1079],0.546,0.381,1.39],["silver",[1200,675],0.42,0.393,1.56],["ruby",[1200,675],0.53,0.555,1.4]].map(([key, grid, x, y, zoom]) => [key, { grid, x, y, zoom }]));
@@ -243,6 +245,9 @@
     for (const [selector, path] of files) {
       const link = $(selector);
       if (link) link.href = 'https://github.com/awdas221/AniLens/blob/main/' + path + (locale === 'ru' ? '.ru' : '') + '.md';
+    }
+    for (const link of all('a[href^="https://boosty.to/awdas/about"]')) {
+      link.href = 'https://boosty.to/awdas/about?locale=' + (locale === 'ru' ? 'ru_RU' : 'en_US');
     }
     const timing = $('#timing');
     if (timing) timing.href = 'performance.html?lang=' + locale + '&fps=24';

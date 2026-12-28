@@ -63,4 +63,4 @@ This repository hosts the website, documentation and timing data. Install the ex
 
 Please leave out private playback links and account information. Include the site name, browser, extension version, GPU and steps to reproduce the issue.
 
-All features are free. [An optional one-time tip on Boosty](https://boosty.to/awdas/donate) helps fund model training and testing on more players.
+Every feature is free. [Give once](https://boosty.to/awdas/donate) or [support AniLens monthly on Boosty](https://boosty.to/awdas/about?locale=en_US). Contributions help fund a workstation with an RTX 5090 for training AniLens SR and testing how well fine lines hold up in motion.
