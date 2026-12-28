@@ -155,6 +155,9 @@
     }
   };
   const scenes = new Map([["fate","fate-anime4k",0.48,0.12,5.1],["violet","violet-span2x",0.66,0.47,3.55],["higu","higu-gan4x",0.36,0.174,4.35],["yourname","yourname-span2x",0.725,0.564,3.3]].map(([key, file, x, y, zoom]) => [key, { file, x, y, zoom }]));
+  // Pixel coordinates on the original 1280 × 720 grid. Each matching SR image
+  // has exactly twice the dimensions. Full frames are requested only on demand.
+  const crops = {"fate":[476,3,276,166],"violet":[652,224,386,228],"higu":[301,30,319,191],"yourname":[722,284,412,244]};
   const $ = sel => document.querySelector(sel);
   const all = sel => [...document.querySelectorAll(sel)];
   const view = $('.viewer'), split = $('#divider'), wait = $('.wait');
@@ -162,7 +165,7 @@
   const params = new URLSearchParams(location.search);
   let locale = ['ru', 'en'].includes(params.get('lang')) ? params.get('lang') :
     navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-  let scene = 'fate', level = 82, full = false, token = 0, failed = false;
+  let scene = 'fate', level = 82, full = false, wantedFull = false, timer = 0, token = 0, failed = false;
 
   function layout() {
     const {x, y, zoom} = scenes.get(scene);
@@ -172,6 +175,13 @@
     const origin = (s, length, focus) => Math.round(full ? (s - length) / 2 :
       Math.max(s - length, Math.min(0, s / 2 - focus * length)));
     const vars = { iw: width, ih: height, ix: origin(w, width, x), iy: origin(h, height, y) };
+    if (!full) {
+      const [left, top, sw, sh] = crops[scene];
+      vars.ix += left * width / 1280;
+      vars.iy += top * height / 720;
+      vars.iw = sw * width / 1280;
+      vars.ih = sh * height / 720;
+    }
     for (const [k,v] of Object.entries(vars)) view.style.setProperty('--' + k, v + 'px');
     view.dataset.view = full ? 'full' : 'detail';
     $('.view').setAttribute('aria-pressed', String(full));
@@ -221,12 +231,16 @@
 
   async function show(nextScene, nextLevel) {
     const current = ++token;
-    const before = imageFor(src, 'assets/' + scenes.get(nextScene).file + '-before.webp');
-    const after = imageFor(out, 'assets/sr/' + nextScene + '-sr' + nextLevel + '.webp');
+    const showFull = wantedFull;
+    const prefix = showFull ? 'assets/sr/' : 'assets/sr/detail/';
+    const before = imageFor(src, (showFull ? 'assets/' + scenes.get(nextScene).file : prefix + nextScene) + '-before.webp');
+    const after = imageFor(out, prefix + nextScene + '-sr' + nextLevel + '.webp');
     view.setAttribute('aria-busy', 'true');
     failed = false;
     status();
-    wait.hidden = false;
+    clearTimeout(timer);
+    wait.hidden = true;
+    timer = setTimeout(() => { wait.hidden = false; }, 180);
     for (const btn of all('[data-scene]')) btn.setAttribute('aria-pressed', String(nextScene === btn.dataset.scene));
     for (const btn of all('[data-level]')) btn.setAttribute('aria-pressed', String(nextLevel === Number(btn.dataset.level)));
     try {
@@ -234,6 +248,7 @@
       if (current !== token) return;
       src.replaceChildren(before);
       out.replaceChildren(after);
+      full = showFull;
       scene = nextScene;
       level = nextLevel;
       $('#scene-title').textContent = copy[locale][scene];
@@ -242,9 +257,13 @@
     } catch {
       if (current !== token) return;
       failed = true;
+      wait.hidden = false;
       status();
     } finally {
-      if (current === token) view.setAttribute('aria-busy', 'false');
+      if (current === token) {
+        clearTimeout(timer);
+        view.setAttribute('aria-busy', 'false');
+      }
     }
   }
 
@@ -262,7 +281,10 @@
   });
   split.addEventListener('input', divide);
   split.addEventListener('dblclick', () => { split.value = '50'; divide(); });
-  $('.view').addEventListener('click', () => { full = !full; layout(); });
+  $('.view').addEventListener('click', () => {
+    wantedFull = !wantedFull;
+    show(requestedScene(), requestedLevel());
+  });
   new ResizeObserver(layout).observe(view);
   function openSection() {
     const target = document.getElementById(location.hash.slice(1));

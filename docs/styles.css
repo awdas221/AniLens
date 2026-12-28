@@ -93,8 +93,8 @@ h1 em { font-style: normal; color: var(--tint); display: block }
 .view { bottom: 16px; z-index: 3; min-height: 36px }
 .view:hover { background: #15151f }
 .dim { opacity: 0 }
-.wait { display: flex; align-items: center; justify-content: center; gap: 12px; z-index: 4; background: #12111b96; font-size: 14px; color: white }
-.wait button { background: #282532; border-radius: 5px; padding: 6px }
+.wait { pointer-events: none; display: flex; align-items: center; justify-content: center; gap: 12px; z-index: 4; background: #12111b96; font-size: 14px; color: white }
+.wait button { pointer-events: auto; background: #282532; border-radius: 5px; padding: 6px }
 .deck { justify-content: space-between; gap: 18px; margin: 21px 2px 0 }
 .scenes, .strength { gap: 10px }
 .scenes button { width: clamp(46px,4.65vw,66px); aspect-ratio: 1.5; border-radius: 8px; opacity: .67 }
