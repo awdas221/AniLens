@@ -2,9 +2,9 @@
 
 **Our AI upscaler for anime in Chrome.** AniLens processes the full decoded frame on your GPU as you watch. The model doubles each dimension, so 720p can become 1440p and 1080p can reach 4K. Try the same scene at three strengths and check the fine lines for yourself.
 
-[Compare four scenes](https://awdas221.github.io/AniLens/?lang=en#compare) · [Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm?utm_source=github&utm_medium=readme&utm_campaign=anilens_sr_315) · [По-русски](https://awdas221.github.io/AniLens/?lang=ru#compare)
+[Compare six scenes](https://awdas221.github.io/AniLens/?lang=en#compare) · [Chrome Web Store](https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm?utm_source=github&utm_medium=readme&utm_campaign=anilens_sr_315) · [По-русски](https://awdas221.github.io/AniLens/?lang=ru#compare)
 
-[![AniLens SR ×2 upscaling demo](./docs/assets/og-banner.jpg)](https://awdas221.github.io/AniLens/#compare)
+[![AniLens SR ×2 for Chrome](./docs/assets/og-banner.jpg)](https://awdas221.github.io/AniLens/#compare)
 
 ## Try it on your video
 

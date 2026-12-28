@@ -23,16 +23,12 @@
       "bar": "Compare the original with AniLens SR",
       "before": "Original",
       "after": "AniLens SR ×2",
-      "zoom": "Full frame",
+      "zoom": "Fit crop",
       "detail": "Zoom in",
       "loading": "Loading the frame…",
       "retry": "Reload image",
       "failed": "Image unavailable",
       "scene": "Select a scene",
-      "fate": "Fate/stay night",
-      "violet": "Violet Evergarden",
-      "higu": "Higurashi",
-      "yourname": "Your Name",
       "power": "Strength",
       "drag": "Drag to compare",
       "readout": "of the original visible",
@@ -62,7 +58,7 @@
       "q1": "Does AniLens send the video anywhere?",
       "a1": "Processing runs locally. The extension includes the model weights and does not upload frames, audio or diagnostics. Your browser still contacts the site and its video servers.",
       "q2": "What does the comparison show?",
-      "a2": "We passed the four 1280 × 720 stills from the original AniLens demo through the 3.1.5 WebGPU processor in Quality mode. The comparison shows the original and the 2560 × 1440 output at the same display size. The slider reveals two pre-rendered images. Video performance and motion can differ.",
+      "a2": "We processed each full frame with AniLens SR ×2 in Quality mode in version 3.1.5. We then cropped the same area from the input and output and saved both losslessly. Drag the divider to compare at the same scale. In the first scene, Reference replaces the left side with a separate illustration. The right side always shows the extension’s output. Results may vary in motion.",
       "q3": "Which videos work?",
       "a3": "Use Chrome 116 or later with WebGPU and a regular SDR video. Protected streams, restricted frames and some players prevent access. A 720p input produces up to 1440p with SR ×2. A 1080p source can reach 4K.",
       "q4": "What if a video stops loading?",
@@ -73,9 +69,20 @@
       "tip": "Support the developer",
       "privacy": "Privacy policy",
       "help": "Help",
-      "rights": "Frames from the original AniLens demo. All artwork belongs to its respective owners.",
+      "rights": "Frame excerpts from Girls Band Cry, Solo Leveling and Haikyu!! belong to their respective owners.",
       "lang": "Switch language",
-      "method": "About the comparison"
+      "method": "About the comparison",
+      "lashes": "Girls Band Cry · Lashes",
+      "neon": "Solo Leveling · Neon",
+      "iris": "Girls Band Cry · Iris",
+      "sunset": "Haikyu!! · Profile",
+      "silver": "Solo Leveling · Hair",
+      "ruby": "Solo Leveling · Eyes",
+      "reference": "Reference",
+      "refBar": "Compare the reference with AniLens SR",
+      "refHelp": "Replace the original on the left with a separate reference illustration",
+      "refReadout": "of the reference visible",
+      "refNote": "The left side shows a reference illustration. The right side shows AniLens SR output."
     },
     "ru": {
       "siteTitle": "AniLens SR ×2 · Нейросеть для апскейла аниме в Chrome",
@@ -99,16 +106,12 @@
       "bar": "Сравнение оригинала с AniLens SR",
       "before": "Оригинал",
       "after": "AniLens SR ×2",
-      "zoom": "Весь кадр",
-      "detail": "Увеличить",
+      "zoom": "Весь фрагмент",
+      "detail": "Крупнее",
       "loading": "Загружаем кадр…",
       "retry": "Повторить",
       "failed": "Кадр недоступен",
       "scene": "Выбрать сцену",
-      "fate": "Судьба. Ночь схватки",
-      "violet": "Вайолет Эвергарден",
-      "higu": "Когда плачут цикады",
-      "yourname": "Твоё имя",
       "power": "Сила",
       "drag": "Двигайте границу",
       "readout": "оригинала видно",
@@ -138,7 +141,7 @@
       "q1": "Куда отправляется моё видео?",
       "a1": "Обработка идёт на вашем устройстве. Веса модели входят в расширение. AniLens не загружает на сервер кадры, звук и диагностику. Браузер по-прежнему обращается к сайту и его видеосерверам.",
       "q2": "Что показано в сравнении?",
-      "a2": "Мы взяли четыре изображения 1280 × 720 из прежней демонстрации AniLens и обработали их в режиме «Качество» через WebGPU в 3.1.5. Исходник и результат 2560 × 1440 показаны в одном масштабе. Ползунок открывает две заранее подготовленные картинки. На видео результат и скорость зависят в том числе от движения.",
+      "a2": "В каждой сцене AniLens SR ×2 обработала весь кадр в профиле «Качество» в версии 3.1.5. Мы вырезали один и тот же участок до и после обработки и сохранили без потерь. Двигайте ползунок, чтобы сравнить линии при одинаковом масштабе. Кнопка «Эталон» в первой сцене заменяет оригинал слева отдельной иллюстрацией. Справа всегда результат расширения. В движении он может отличаться.",
       "q3": "Какие видео поддерживаются?",
       "a3": "Нужен Chrome 116 или новее с WebGPU и обычное SDR-видео. Защищённые трансляции, некоторые встроенные плееры и ограничения сайта могут помешать обработке. При 720p AniLens SR ×2 выдаёт до 1440p, при 1080p — до 4K.",
       "q4": "Что делать, если видео перестало загружаться?",
@@ -149,15 +152,23 @@
       "tip": "Поддержать автора",
       "privacy": "Конфиденциальность",
       "help": "Помощь",
-      "rights": "Кадры из прежней демонстрации AniLens. Права на изображения принадлежат их владельцам.",
+      "rights": "В сравнении использованы фрагменты Girls Band Cry, Solo Leveling и Haikyu!! Права на изображения принадлежат их владельцам.",
       "lang": "Выбрать язык",
-      "method": "Как сделано сравнение"
+      "method": "Как сделано сравнение",
+      "lashes": "Girls Band Cry · Ресницы",
+      "neon": "Поднятие уровня в одиночку · Неон",
+      "iris": "Girls Band Cry · Радужка",
+      "sunset": "Волейбол!! · Профиль",
+      "silver": "Поднятие уровня в одиночку · Волосы",
+      "ruby": "Поднятие уровня в одиночку · Взгляд",
+      "reference": "Эталон",
+      "refBar": "Сравнить эталон с AniLens SR",
+      "refHelp": "Заменить оригинал слева отдельной иллюстрацией для сравнения",
+      "refReadout": "эталона видно",
+      "refNote": "Слева художественный эталон. Справа результат AniLens SR."
     }
   };
-  const scenes = new Map([["fate","fate-anime4k",0.48,0.12,5.1],["violet","violet-span2x",0.66,0.47,3.55],["higu","higu-gan4x",0.36,0.174,4.35],["yourname","yourname-span2x",0.725,0.564,3.3]].map(([key, file, x, y, zoom]) => [key, { file, x, y, zoom }]));
-  // Pixel coordinates on the original 1280 × 720 grid. Each matching SR image
-  // has exactly twice the dimensions. Full frames are requested only on demand.
-  const crops = {"fate":[476,3,276,166],"violet":[652,224,386,228],"higu":[301,30,319,191],"yourname":[722,284,412,244]};
+  const scenes = new Map([["lashes",[1321,920],0.45,0.429,1.34],["neon",[1200,675],0.446,0.435,1.45],["iris",[1798,1079],0.438,0.447,1.24],["sunset",[1085,1079],0.546,0.381,1.39],["silver",[1200,675],0.42,0.393,1.56],["ruby",[1200,675],0.53,0.555,1.4]].map(([key, grid, x, y, zoom]) => [key, { grid, x, y, zoom }]));
   const $ = sel => document.querySelector(sel);
   const all = sel => [...document.querySelectorAll(sel)];
   const view = $('.viewer'), split = $('#divider'), wait = $('.wait');
@@ -165,39 +176,55 @@
   const params = new URLSearchParams(location.search);
   let locale = ['ru', 'en'].includes(params.get('lang')) ? params.get('lang') :
     navigator.language.toLowerCase().startsWith('ru') ? 'ru' : 'en';
-  let scene = 'fate', level = 82, full = false, wantedFull = false, timer = 0, token = 0, failed = false;
+  const reference = $('.reference');
+  const firstScene = 'lashes';
+  let scene = scenes.has(params.get('scene')) ? params.get('scene') : firstScene;
+  let level = [65, 82, 100].includes(+params.get('strength')) ? +params.get('strength') : 82;
+  let usingReference = false, pendingReference = scene === firstScene && params.get('ref') === '1';
+  let full = false, timer = 0, token = 0, failed = false;
 
   function layout() {
     const {x, y, zoom} = scenes.get(scene);
     const w = view.clientWidth, h = view.clientHeight;
-    const width = Math.round(full ? Math.min(w, h * 16 / 9) : Math.max(w, h * 16 / 9) * zoom);
-    const height = Math.round(width * 9 / 16);
-    const origin = (s, length, focus) => Math.round(full ? (s - length) / 2 :
-      Math.max(s - length, Math.min(0, s / 2 - focus * length)));
-    const vars = { iw: width, ih: height, ix: origin(w, width, x), iy: origin(h, height, y) };
-    if (!full) {
-      const [left, top, sw, sh] = crops[scene];
-      vars.ix += left * width / 1280;
-      vars.iy += top * height / 720;
-      vars.iw = sw * width / 1280;
-      vars.ih = sh * height / 720;
-    }
+    // Each square excerpt is taken after processing the full decoded frame.
+    // The source, SR output and optional reference use one common transform.
+    const side = Math.round(full ? Math.min(w, h) : Math.max(w, h) * zoom);
+    const origin = (s, focus) => Math.round(full ? (s - side) / 2 :
+      Math.max(s - side, Math.min(0, s / 2 - focus * side)));
+    const vars = { iw: side, ih: side, ix: origin(w, x), iy: origin(h, y) };
     for (const [k,v] of Object.entries(vars)) view.style.setProperty('--' + k, v + 'px');
     view.dataset.view = full ? 'full' : 'detail';
     $('.view').setAttribute('aria-pressed', String(full));
     $('.view span').textContent = copy[locale][full ? 'detail' : 'zoom'];
+    divide();
   }
 
   function divide() {
     view.style.setProperty('--split', split.value + '%');
-    split.setAttribute('aria-valuetext', split.value + '% ' + copy[locale].readout);
-    $('.left').classList.toggle('dim', Number(split.value) < 18);
-    $('.right').classList.toggle('dim', Number(split.value) > 82);
+    split.setAttribute('aria-valuetext', split.value + '% ' + copy[locale][usingReference ? 'refReadout' : 'readout']);
+    const cut = view.clientWidth * Number(split.value) / 100;
+    const left = $('.left'), right = $('.right');
+    left.classList.toggle('dim', cut < left.offsetWidth + left.offsetLeft + 5);
+    right.classList.toggle('dim', cut > right.offsetLeft - 5);
   }
 
   function status() {
     $('.wait span').textContent = copy[locale][failed ? 'failed' : 'loading'];
     $('.wait button').hidden = !failed;
+  }
+
+  function labelScene() {
+    const lang = copy[locale];
+    $('#scene-title').textContent = lang[scene];
+    reference.hidden = scene !== firstScene;
+    reference.title = lang.refHelp;
+    reference.setAttribute('aria-pressed', String(usingReference));
+    $('.reference-note').hidden = !usingReference;
+    $('.left span').textContent = lang[usingReference ? 'reference' : 'before'];
+    $('.left').classList.toggle('sample', usingReference);
+    $('.right b').textContent = level + '%';
+    split.setAttribute('aria-label', lang[usingReference ? 'refBar' : 'bar']);
+    $('#compare').setAttribute('aria-label', split.getAttribute('aria-label'));
   }
 
   function translate() {
@@ -208,16 +235,16 @@
     for (const el of all('[data-aria]')) el.setAttribute('aria-label', lang[el.dataset.aria]);
     for (const btn of all('[data-lang]')) btn.setAttribute('aria-pressed', String(locale === btn.dataset.lang));
     for (const btn of all('[data-scene]')) {
-      btn.title = lang[btn.dataset.scene];
+      const [w, h] = scenes.get(btn.dataset.scene).grid;
+      btn.title = lang[btn.dataset.scene] + ' · ' + w + '×' + h + ' → ' + w * 2 + '×' + h * 2;
       btn.setAttribute('aria-label', btn.title);
     }
     const panel = $('#panel');
     panel.alt = lang.panel;
     panel.src = 'assets/sr/popup-' + locale + '.png';
-    $('#scene-title').textContent = lang[scene];
+    labelScene();
     status();
     layout();
-    divide();
   }
 
   function imageFor(slot, file) {
@@ -231,10 +258,10 @@
 
   async function show(nextScene, nextLevel) {
     const current = ++token;
-    const showFull = wantedFull;
-    const prefix = showFull ? 'assets/sr/' : 'assets/sr/detail/';
-    const before = imageFor(src, (showFull ? 'assets/' + scenes.get(nextScene).file : prefix + nextScene) + '-before.webp');
-    const after = imageFor(out, prefix + nextScene + '-sr' + nextLevel + '.webp');
+    const useRef = nextScene === firstScene && pendingReference;
+    const prefix = 'assets/sr/focus/' + nextScene;
+    const before = imageFor(src, prefix + (useRef ? '-reference.webp' : '-before.webp'));
+    const after = imageFor(out, prefix + '-sr' + nextLevel + '.webp');
     view.setAttribute('aria-busy', 'true');
     failed = false;
     status();
@@ -248,10 +275,18 @@
       if (current !== token) return;
       src.replaceChildren(before);
       out.replaceChildren(after);
-      full = showFull;
+      if (usingReference !== useRef && (+split.value < 28 || +split.value > 72)) split.value = '50';
+      usingReference = useRef;
       scene = nextScene;
       level = nextLevel;
-      $('#scene-title').textContent = copy[locale][scene];
+      labelScene();
+      const url = new URL(location.href);
+      for (const [k,v] of [['scene', scene === firstScene ? '' : scene],
+        ['strength', level === 82 ? '' : level], ['ref', usingReference ? '1' : '']]) {
+        if (v) url.searchParams.set(k, v);
+        else url.searchParams.delete(k);
+      }
+      if (url.href !== location.href) history.replaceState(null, '', url.href);
       layout();
       wait.hidden = true;
     } catch {
@@ -270,7 +305,10 @@
   const requestedScene = () => $('[data-scene][aria-pressed="true"]').dataset.scene;
   const requestedLevel = () => Number($('[data-level][aria-pressed="true"]').dataset.level);
   $('.wait button').addEventListener('click', () => show(requestedScene(), requestedLevel()));
-  for (const btn of all('[data-scene]')) btn.addEventListener('click', () => show(btn.dataset.scene, requestedLevel()));
+  for (const btn of all('[data-scene]')) btn.addEventListener('click', () => {
+    pendingReference = false;
+    show(btn.dataset.scene, requestedLevel());
+  });
   for (const btn of all('[data-level]')) btn.addEventListener('click', () => show(requestedScene(), Number(btn.dataset.level)));
   for (const btn of all('[data-lang]')) btn.addEventListener('click', () => {
     locale = btn.dataset.lang;
@@ -282,10 +320,16 @@
   split.addEventListener('input', divide);
   split.addEventListener('dblclick', () => { split.value = '50'; divide(); });
   $('.view').addEventListener('click', () => {
-    wantedFull = !wantedFull;
-    show(requestedScene(), requestedLevel());
+    full = !full;
+    layout();
+  });
+  reference.addEventListener('click', () => {
+    if (requestedScene() !== firstScene) return;
+    pendingReference = !pendingReference;
+    show(firstScene, requestedLevel());
   });
   new ResizeObserver(layout).observe(view);
+  document.fonts.ready.then(divide);
   function openSection() {
     const target = document.getElementById(location.hash.slice(1));
     if (target instanceof HTMLDetailsElement) target.open = true;

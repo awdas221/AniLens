@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://awdas221.github.io/AniLens/">
   <meta property="og:title" content="AniLens SR ×2 · See anime in sharper detail">
-  <meta property="og:description" content="Compare four scenes at three strength settings. All upscaling runs locally in Chrome.">
-  <meta property="og:image" content="https://awdas221.github.io/AniLens/assets/og-banner.jpg?v=315">
+  <meta property="og:description" content="Compare six scenes at three strength settings. All upscaling runs locally in Chrome.">
+  <meta property="og:image" content="https://awdas221.github.io/AniLens/assets/og-banner.jpg?v=315.2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="assets/fonts/Manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=315.1">
-  <script src="app.js?v=315.1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=315.2">
+  <script src="app.js?v=315.2" defer></script>
 </head>
 <body id="top">
   <a href="#compare" class="skip" data-t="skip">Skip to comparison</a>
@@ -56,21 +56,25 @@
       </div>
       <section id="compare" tabindex="-1" data-aria="bar" aria-label="Compare the original with AniLens SR">
         <div class="viewer" data-view="detail">
-          <div class="picture" id="original"><img fetchpriority="high" src="assets/sr/detail/fate-before.webp" width="276" height="166" alt=""></div>
-          <div class="picture" id="upscaled"><img fetchpriority="high" src="assets/sr/detail/fate-sr82.webp" width="552" height="332" alt=""></div>
-          <span class="tag left"><span data-t="before">Original</span><b>720p</b></span>
-          <span class="tag right"><span data-t="after">AniLens SR ×2</span><b>1440p</b></span>
+          <div class="picture" id="original"><img fetchpriority="high" src="assets/sr/focus/lashes-before.webp" width="448" height="448" alt=""></div>
+          <div class="picture" id="upscaled"><img fetchpriority="high" src="assets/sr/focus/lashes-sr82.webp" width="896" height="896" alt=""></div>
+          <span class="tag left"><span data-t="before">Original</span></span>
+          <span class="tag right"><span data-t="after">AniLens SR ×2</span><b>82%</b></span>
           <div class="split" aria-hidden="true"><span><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></span></div>
-          <input type="range" min="0" max="100" step="1" value="49" id="divider" data-aria="bar" aria-label="Compare the original with AniLens SR">
+          <input type="range" min="0" max="100" step="1" value="43" id="divider" data-aria="bar" aria-label="Compare the original with AniLens SR">
           <div class="wait" role="status" hidden><span></span><button type="button" hidden data-t="retry">Reload image</button></div>
-          <button type="button" class="view" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/></svg><span data-t="zoom">Full frame</span></button>
+          <button type="button" class="reference" aria-pressed="false" title="Replace the original on the left with a separate reference illustration"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3c.8 5.2 2.8 7.2 8 8-5.2.8-7.2 2.8-8 8-.8-5.2-2.8-7.2-8-8 5.2-.8 7.2-2.8 8-8ZM19 2v5m-2.5-2.5h5M19 16v5m-2.5-2.5h5"/></svg><span data-t="reference">Reference</span></button>
+          <button type="button" class="view" aria-pressed="false"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5m13 5h5v-5"/></svg><span data-t="zoom">Fit crop</span></button>
         </div>
+        <p class="reference-note" role="status" hidden data-t="refNote">The left side shows a reference illustration. The right side shows AniLens SR output.</p>
         <div class="deck">
           <div class="scenes" role="group" data-aria="scene" aria-label="Select a scene">
-            <button type="button" data-scene="fate" aria-label="Fate/stay night" title="Fate/stay night" aria-pressed="true"><img width="66" height="42" src="assets/sr/detail/fate-thumb.webp" alt="" style="object-position:48% 12%"></button>
-            <button type="button" data-scene="violet" aria-label="Violet Evergarden" title="Violet Evergarden" aria-pressed="false"><img width="66" height="42" src="assets/sr/detail/violet-thumb.webp" alt="" style="object-position:66% 47%"></button>
-            <button type="button" data-scene="higu" aria-label="Higurashi" title="Higurashi" aria-pressed="false"><img width="66" height="42" src="assets/sr/detail/higu-thumb.webp" alt="" style="object-position:36% 17%"></button>
-            <button type="button" data-scene="yourname" aria-label="Your Name" title="Your Name" aria-pressed="false"><img width="66" height="42" src="assets/sr/detail/yourname-thumb.webp" alt="" style="object-position:72.5% 56%"></button>
+            <button type="button" data-scene="lashes" aria-label="Girls Band Cry · Lashes" title="Girls Band Cry · Lashes" aria-pressed="true"><img width="66" height="42" src="assets/sr/focus/lashes-thumb.webp" alt="" style="object-position:45% 43%"></button>
+            <button type="button" data-scene="neon" aria-label="Solo Leveling · Neon" title="Solo Leveling · Neon" aria-pressed="false"><img width="66" height="42" src="assets/sr/focus/neon-thumb.webp" alt="" style="object-position:44.6% 44%"></button>
+            <button type="button" data-scene="iris" aria-label="Girls Band Cry · Iris" title="Girls Band Cry · Iris" aria-pressed="false"><img width="66" height="42" src="assets/sr/focus/iris-thumb.webp" alt="" style="object-position:43.8% 45%"></button>
+            <button type="button" data-scene="sunset" aria-label="Haikyu!! · Profile" title="Haikyu!! · Profile" aria-pressed="false"><img width="66" height="42" src="assets/sr/focus/sunset-thumb.webp" alt="" style="object-position:54.6% 38%"></button>
+            <button type="button" data-scene="silver" aria-label="Solo Leveling · Hair" title="Solo Leveling · Hair" aria-pressed="false"><img width="66" height="42" src="assets/sr/focus/silver-thumb.webp" alt="" style="object-position:42% 39%"></button>
+            <button type="button" data-scene="ruby" aria-label="Solo Leveling · Eyes" title="Solo Leveling · Eyes" aria-pressed="false"><img width="66" height="42" src="assets/sr/focus/ruby-thumb.webp" alt="" style="object-position:53% 56%"></button>
           </div>
           <div class="strength">
             <span data-t="power">Strength</span>
@@ -81,7 +85,7 @@
             </div>
           </div>
         </div>
-        <div class="caption"><span id="scene-title" aria-live="polite">Fate/stay night</span><a href="#method" data-t="method">About the comparison</a></div>
+        <div class="caption"><span id="scene-title" aria-live="polite">Girls Band Cry · Lashes</span><a href="#method" data-t="method">About the comparison</a></div>
       </section>
     </div>
     <section class="wrap guide" id="engines">
@@ -131,7 +135,7 @@
         </details>
         <details id="method">
           <summary><span data-t="q2">What does the comparison show?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
-          <p data-t="a2">We passed the four 1280 × 720 stills from the original AniLens demo through the 3.1.5 WebGPU processor in Quality mode. The comparison shows the original and the 2560 × 1440 output at the same display size. The slider reveals two pre-rendered images. Video performance and motion can differ.</p>
+          <p data-t="a2">We processed each full frame with AniLens SR ×2 in Quality mode in version 3.1.5. We then cropped the same area from the input and output and saved both losslessly. Drag the divider to compare at the same scale. In the first scene, Reference replaces the left side with a separate illustration. The right side always shows the extension’s output. Results may vary in motion.</p>
         </details>
         <details>
           <summary><span data-t="q3">Which videos work?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></summary>
@@ -155,7 +159,7 @@
     <div class="links">
       <a href="https://chromewebstore.google.com/detail/anilens/cnfadfkodeodadlnjlbhlokandmhfhnm" target="_blank" rel="noopener noreferrer">Chrome Web Store</a><a href="https://github.com/awdas221/AniLens" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://github.com/awdas221/AniLens/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer"><span data-t="privacy">Privacy policy</span></a><a href="https://github.com/awdas221/AniLens/issues" target="_blank" rel="noopener noreferrer"><span data-t="help">Help</span></a><a class="tip" href="https://boosty.to/awdas/donate" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a5.6 5.6 0 0 0-8 .4A5.6 5.6 0 0 0 4 5a5.6 5.6 0 0 0 0 8l8 8 8-8a5.6 5.6 0 0 0 0-8Z"/></svg>Boosty</a>
     </div>
-    <p data-t="rights">Frames from the original AniLens demo. All artwork belongs to its respective owners.</p>
+    <p data-t="rights">Frame excerpts from Girls Band Cry, Solo Leveling and Haikyu!! belong to their respective owners.</p>
   </footer>
 </body>
 </html>
